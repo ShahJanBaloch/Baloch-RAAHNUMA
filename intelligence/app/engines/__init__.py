@@ -1,0 +1,1 @@
+"""Business logic engines (pure functions, independent of FastAPI)."""

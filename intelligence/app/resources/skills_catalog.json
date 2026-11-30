@@ -1,0 +1,386 @@
+{
+  "version": 1,
+  "note": "Curated learning paths. Aliases are matched case-insensitively; resources are stable documentation or free course landing pages.",
+  "skills": {
+    "javascript": {
+      "name": "JavaScript",
+      "aliases": ["js", "ecmascript", "es6", "es2015"],
+      "prerequisites": [],
+      "fields": ["software", "web development", "it"],
+      "importance": "core",
+      "resources": [
+        {
+          "title": "JavaScript Guide",
+          "provider": "MDN Web Docs",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide",
+          "type": "documentation"
+        },
+        {
+          "title": "The Modern JavaScript Tutorial",
+          "provider": "javascript.info",
+          "url": "https://javascript.info/",
+          "type": "tutorial"
+        }
+      ]
+    },
+    "react": {
+      "name": "React",
+      "aliases": ["reactjs", "react.js"],
+      "prerequisites": ["javascript"],
+      "fields": ["software", "web development"],
+      "importance": "common",
+      "resources": [
+        {
+          "title": "Learn React",
+          "provider": "React (official)",
+          "url": "https://react.dev/learn",
+          "type": "documentation"
+        }
+      ]
+    },
+    "nodejs": {
+      "name": "Node.js",
+      "aliases": ["node", "node.js", "node js"],
+      "prerequisites": ["javascript"],
+      "fields": ["software", "web development"],
+      "importance": "common",
+      "resources": [
+        {
+          "title": "Introduction to Node.js",
+          "provider": "Node.js (official)",
+          "url": "https://nodejs.org/en/learn",
+          "type": "documentation"
+        }
+      ]
+    },
+    "typescript": {
+      "name": "TypeScript",
+      "aliases": ["ts"],
+      "prerequisites": ["javascript"],
+      "fields": ["software", "web development"],
+      "importance": "common",
+      "resources": [
+        {
+          "title": "TypeScript Handbook",
+          "provider": "TypeScript (official)",
+          "url": "https://www.typescriptlang.org/docs/handbook/intro.html",
+          "type": "documentation"
+        }
+      ]
+    },
+    "sql": {
+      "name": "SQL",
+      "aliases": ["mysql", "postgresql", "sql server", "database queries"],
+      "prerequisites": [],
+      "fields": ["software", "data", "business"],
+      "importance": "core",
+      "resources": [
+        {
+          "title": "SQLBolt — Interactive SQL Lessons",
+          "provider": "SQLBolt",
+          "url": "https://sqlbolt.com/",
+          "type": "interactive tutorial"
+        }
+      ]
+    },
+    "git": {
+      "name": "Git",
+      "aliases": ["version control", "github"],
+      "prerequisites": [],
+      "fields": ["software", "it"],
+      "importance": "core",
+      "resources": [
+        {
+          "title": "Pro Git (free book)",
+          "provider": "Git (official)",
+          "url": "https://git-scm.com/book/en/v2",
+          "type": "book"
+        }
+      ]
+    },
+    "python": {
+      "name": "Python",
+      "aliases": ["py"],
+      "prerequisites": [],
+      "fields": ["software", "data", "research"],
+      "importance": "core",
+      "resources": [
+        {
+          "title": "The Python Tutorial",
+          "provider": "Python (official)",
+          "url": "https://docs.python.org/3/tutorial/",
+          "type": "documentation"
+        }
+      ]
+    },
+    "html": {
+      "name": "HTML",
+      "aliases": ["html5"],
+      "prerequisites": [],
+      "fields": ["web development"],
+      "importance": "core",
+      "resources": [
+        {
+          "title": "Structuring content with HTML",
+          "provider": "MDN Web Docs",
+          "url": "https://developer.mozilla.org/en-US/docs/Learn/HTML",
+          "type": "tutorial"
+        }
+      ]
+    },
+    "css": {
+      "name": "CSS",
+      "aliases": ["css3", "styling"],
+      "prerequisites": ["html"],
+      "fields": ["web development", "design"],
+      "importance": "core",
+      "resources": [
+        {
+          "title": "CSS first steps",
+          "provider": "MDN Web Docs",
+          "url": "https://developer.mozilla.org/en-US/docs/Learn/CSS",
+          "type": "tutorial"
+        }
+      ]
+    },
+    "docker": {
+      "name": "Docker",
+      "aliases": ["containers", "containerisation", "containerization"],
+      "prerequisites": ["linux"],
+      "fields": ["software", "it"],
+      "importance": "common",
+      "resources": [
+        {
+          "title": "Docker Get Started",
+          "provider": "Docker (official)",
+          "url": "https://docs.docker.com/get-started/",
+          "type": "documentation"
+        }
+      ]
+    },
+    "linux": {
+      "name": "Linux",
+      "aliases": ["bash", "shell", "unix", "command line"],
+      "prerequisites": [],
+      "fields": ["software", "it", "security"],
+      "importance": "common",
+      "resources": [
+        {
+          "title": "Introduction to Linux",
+          "provider": "The Linux Foundation",
+          "url": "https://training.linuxfoundation.org/training/introduction-to-linux/",
+          "type": "course"
+        }
+      ]
+    },
+    "excel": {
+      "name": "Microsoft Excel",
+      "aliases": ["spreadsheets", "ms excel", "spreadsheet"],
+      "prerequisites": [],
+      "fields": ["business", "finance", "data"],
+      "importance": "core",
+      "resources": [
+        {
+          "title": "Excel help and learning",
+          "provider": "Microsoft Support",
+          "url": "https://support.microsoft.com/en-us/excel",
+          "type": "documentation"
+        }
+      ]
+    },
+    "data analysis": {
+      "name": "Data Analysis",
+      "aliases": ["data analytics", "analytics", "data visualisation", "data visualization"],
+      "prerequisites": [],
+      "fields": ["data", "business", "research"],
+      "importance": "common",
+      "resources": [
+        {
+          "title": "Kaggle Learn micro-courses",
+          "provider": "Kaggle",
+          "url": "https://www.kaggle.com/learn",
+          "type": "interactive tutorial"
+        }
+      ]
+    },
+    "pandas": {
+      "name": "pandas",
+      "aliases": ["python pandas"],
+      "prerequisites": ["python"],
+      "fields": ["data", "research"],
+      "importance": "common",
+      "resources": [
+        {
+          "title": "pandas User Guide",
+          "provider": "pandas (official)",
+          "url": "https://pandas.pydata.org/docs/user_guide/index.html",
+          "type": "documentation"
+        }
+      ]
+    },
+    "numpy": {
+      "name": "NumPy",
+      "aliases": ["numpy"],
+      "prerequisites": ["python"],
+      "fields": ["data", "research"],
+      "importance": "common",
+      "resources": [
+        {
+          "title": "NumPy User Guide",
+          "provider": "NumPy (official)",
+          "url": "https://numpy.org/doc/stable/user/index.html",
+          "type": "documentation"
+        }
+      ]
+    },
+    "machine learning": {
+      "name": "Machine Learning",
+      "aliases": ["ml", "scikit-learn", "sklearn", "artificial intelligence", "ai"],
+      "prerequisites": ["python", "numpy"],
+      "fields": ["data", "research", "software"],
+      "importance": "advanced",
+      "resources": [
+        {
+          "title": "scikit-learn User Guide",
+          "provider": "scikit-learn (official)",
+          "url": "https://scikit-learn.org/stable/user_guide.html",
+          "type": "documentation"
+        },
+        {
+          "title": "Machine Learning Crash Course",
+          "provider": "Google Developers",
+          "url": "https://developers.google.com/machine-learning/crash-course",
+          "type": "course"
+        }
+      ]
+    },
+    "figma": {
+      "name": "Figma",
+      "aliases": ["ui design", "ux design", "wireframing"],
+      "prerequisites": [],
+      "fields": ["design", "software"],
+      "importance": "common",
+      "resources": [
+        {
+          "title": "Figma Help Center",
+          "provider": "Figma",
+          "url": "https://help.figma.com/hc/en-us",
+          "type": "documentation"
+        }
+      ]
+    },
+    "java": {
+      "name": "Java",
+      "aliases": ["core java"],
+      "prerequisites": [],
+      "fields": ["software"],
+      "importance": "common",
+      "resources": [
+        {
+          "title": "Dev.java — Learn Java",
+          "provider": "Oracle",
+          "url": "https://dev.java/learn/",
+          "type": "tutorial"
+        }
+      ]
+    },
+    "cpp": {
+      "name": "C++",
+      "aliases": ["c++", "c plus plus", "cpp"],
+      "prerequisites": [],
+      "fields": ["software", "research"],
+      "importance": "common",
+      "resources": [
+        {
+          "title": "Learn C++",
+          "provider": "learncpp.com",
+          "url": "https://www.learncpp.com/",
+          "type": "tutorial"
+        }
+      ]
+    },
+    "communication": {
+      "name": "Communication",
+      "aliases": ["communication skills", "written communication", "verbal communication"],
+      "prerequisites": [],
+      "fields": ["business", "marketing", "any"],
+      "importance": "core",
+      "resources": []
+    },
+    "project management": {
+      "name": "Project Management",
+      "aliases": ["project planning", "pmp", "agile", "scrum"],
+      "prerequisites": [],
+      "fields": ["business", "it"],
+      "importance": "common",
+      "resources": [
+        {
+          "title": "Google Project Management Certificate",
+          "provider": "Google (Coursera)",
+          "url": "https://www.coursera.org/professional-certificates/google-project-management",
+          "type": "course"
+        }
+      ]
+    },
+    "accounting": {
+      "name": "Accounting",
+      "aliases": ["bookkeeping", "financial accounting"],
+      "prerequisites": [],
+      "fields": ["finance", "business"],
+      "importance": "common",
+      "resources": [
+        {
+          "title": "AccountingCoach",
+          "provider": "AccountingCoach",
+          "url": "https://www.accountingcoach.com/",
+          "type": "tutorial"
+        }
+      ]
+    },
+    "seo": {
+      "name": "SEO",
+      "aliases": ["search engine optimization", "search engine optimisation"],
+      "prerequisites": [],
+      "fields": ["marketing"],
+      "importance": "common",
+      "resources": [
+        {
+          "title": "Search Engine Optimization Starter Guide",
+          "provider": "Google Search Central",
+          "url": "https://developers.google.com/search/docs/fundamentals/seo-starter-guide",
+          "type": "guide"
+        }
+      ]
+    },
+    "digital marketing": {
+      "name": "Digital Marketing",
+      "aliases": ["social media marketing", "online marketing"],
+      "prerequisites": [],
+      "fields": ["marketing", "business"],
+      "importance": "common",
+      "resources": [
+        {
+          "title": "Digital Garage",
+          "provider": "Google",
+          "url": "https://learndigital.withgoogle.com/digitalgarage",
+          "type": "course"
+        }
+      ]
+    },
+    "cybersecurity": {
+      "name": "Cybersecurity",
+      "aliases": ["information security", "infosec", "network security"],
+      "prerequisites": [],
+      "fields": ["security", "it"],
+      "importance": "common",
+      "resources": [
+        {
+          "title": "Cybersecurity Essentials",
+          "provider": "Cisco Networking Academy",
+          "url": "https://www.netacad.com/courses/cybersecurity",
+          "type": "course"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "name": "raahnumah-backend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "RAAHNUMA REST API — opportunities, students, applications and admin reporting.",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "nodemon src/server.js",
+    "db:init": "node scripts/init-db.js",
+    "db:seed": "node scripts/init-db.js --seed-only",
+    "db:migrate:5b": "node scripts/migrate-5b.js",
+    "db:verify": "node scripts/verify-cloud-db.js",
+    "db:research": "node scripts/import-research.js",
+    "db:research:dry": "node scripts/import-research.js --dry-run",
+    "test:api": "node tests/api.smoke.mjs",
+    "test:e2e": "node tests/module5a.e2e.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "raahnumah",
+    "express",
+    "mysql",
+    "opportunities"
+  ],
+  "license": "ISC",
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.5.0",
+    "helmet": "^8.0.0",
+    "jsonwebtoken": "^9.0.2",
+    "multer": "^1.4.5-lts.1",
+    "mysql2": "^3.12.0",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.9"
+  }
+}

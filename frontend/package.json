@@ -39,7 +39,6 @@
     "https-proxy-agent": "^5.0.1",
     "js-tokens": "^4.0.0",
     "lightningcss": "^1.33.0",
-    "lightningcss-win32-x64-msvc": "^1.33.0",
     "loose-envify": "^1.4.0",
     "math-intrinsics": "^1.1.0",
     "mime-db": "^1.52.0",

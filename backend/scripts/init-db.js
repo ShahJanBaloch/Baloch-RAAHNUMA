@@ -51,8 +51,8 @@ const DEMO_USERS = [
     role: 'student',
     profile: {
       phone: '+92 300 0000003',
-      city: 'Gwadar',
-      district: 'Gwadar',
+      city: 'Turbat',
+      district: 'Turbat',
       education_level: 'Bachelor',
       field_of_study: 'Software Engineering',
       institution: 'Balochistan University of Information Technology',

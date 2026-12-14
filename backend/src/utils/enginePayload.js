@@ -87,6 +87,8 @@ const toEngineStudent = profile => ({
   skills: profile.skills || [],
   interests: profile.interests || [],
   hasCnic: profile.hasCnic === undefined ? null : profile.hasCnic,
+  nationality: profile.nationality || null,
+  graduationStatus: profile.graduationStatus || null,
   domicileDistrict: profile.domicileDistrict || null,
   domicileProvince: profile.domicileProvince || profile.province || null,
   experienceYears: Number(profile.experienceYears || 0),

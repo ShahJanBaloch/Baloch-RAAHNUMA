@@ -35,6 +35,8 @@ const profileBody = z
     hasCnic: z.boolean().nullable().optional(),
     domicileDistrict: z.string().trim().max(120).optional(),
     domicileProvince: z.string().trim().max(120).optional(),
+    nationality: z.string().trim().max(80).optional(),
+    graduationStatus: z.enum(['Studying', 'Graduated', 'Not Applicable']).nullable().optional(),
     institution: z.string().trim().max(160).optional(),
     graduationYear: z.coerce.number().int().min(1950).max(2100).nullable().optional(),
     dateOfBirth: z

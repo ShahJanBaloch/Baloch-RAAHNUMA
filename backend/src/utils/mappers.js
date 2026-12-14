@@ -122,6 +122,8 @@ const mapProfile = (row, skills = [], interests = []) => ({
   hasCnic: row.has_cnic === null || row.has_cnic === undefined ? null : toBoolean(row.has_cnic),
   domicileDistrict: row.domicile_district || '',
   domicileProvince: row.domicile_province || '',
+  nationality: row.nationality || '',
+  graduationStatus: row.graduation_status || '',
   experienceYears: Number(row.experience_years || 0),
   bio: row.bio || '',
   skills,

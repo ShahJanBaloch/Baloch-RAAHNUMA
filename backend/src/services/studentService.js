@@ -40,7 +40,7 @@ async function getProfile(userId) {
     `SELECT u.id, u.name, u.email, u.role,
             p.phone, p.city, p.province, p.district, p.education_level, p.field_of_study,
             p.degree_programme, p.semester, p.cgpa, p.cgpa_scale, p.gender, p.has_cnic,
-            p.domicile_district, p.domicile_province,
+            p.domicile_district, p.domicile_province, p.nationality, p.graduation_status,
             p.institution, p.graduation_year, p.date_of_birth, p.experience_years, p.bio
      FROM users u
      JOIN student_profiles p ON p.user_id = u.id
@@ -88,6 +88,8 @@ const PROFILE_COLUMNS = {
   hasCnic: 'has_cnic',
   domicileDistrict: 'domicile_district',
   domicileProvince: 'domicile_province',
+  nationality: 'nationality',
+  graduationStatus: 'graduation_status',
   institution: 'institution',
   graduationYear: 'graduation_year',
   dateOfBirth: 'date_of_birth',

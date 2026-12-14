@@ -38,6 +38,8 @@ const COMPLETENESS_FIELDS = [
   ['gender', 'Gender'],
   ['domicileProvince', 'Domicile province'],
   ['domicileDistrict', 'Domicile district'],
+  ['nationality', 'Nationality'],
+  ['graduationStatus', 'Graduation status'],
 ];
 
 export default function Profile() {
@@ -93,6 +95,8 @@ export default function Profile() {
       hasCnic: form.get('hasCnic') === '' ? null : form.get('hasCnic') === 'yes',
       domicileProvince: text('domicileProvince'),
       domicileDistrict: text('domicileDistrict'),
+      nationality: text('nationality'),
+      graduationStatus: text('graduationStatus') || null,
       skills: list('skills'),
       interests: list('interests'),
       bio: text('bio'),
@@ -210,6 +214,10 @@ export default function Profile() {
               </select>
             </label>
             <label className={labelClass}>
+              Nationality
+              <input name="nationality" defaultValue={profile.nationality || ''} placeholder="Pakistani" className={fieldClass} />
+            </label>
+            <label className={labelClass}>
               CNIC available
               <select name="hasCnic" defaultValue={profile.hasCnic === null ? '' : profile.hasCnic ? 'yes' : 'no'} className={fieldClass}>
                 <option value="">Not specified</option>
@@ -257,6 +265,15 @@ export default function Profile() {
             <label className={labelClass}>
               Institution
               <input name="institution" defaultValue={profile.institution || ''} placeholder="University of Balochistan" className={fieldClass} />
+            </label>
+            <label className={labelClass}>
+              Graduation status
+              <select name="graduationStatus" defaultValue={profile.graduationStatus || ''} className={fieldClass}>
+                <option value="">Not specified</option>
+                <option value="Studying">Currently studying</option>
+                <option value="Graduated">Graduated</option>
+                <option value="Not Applicable">Not applicable</option>
+              </select>
             </label>
             <label className={labelClass}>
               Current semester

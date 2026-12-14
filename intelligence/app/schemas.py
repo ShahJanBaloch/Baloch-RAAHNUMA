@@ -111,6 +111,7 @@ class StudentProfile(ApiRequest):
     skills: list[str] = Field(default_factory=list)
     interests: list[str] = Field(default_factory=list)
     nationality: str | None = Field(default=None, max_length=80)
+    graduation_status: str | None = Field(default=None, max_length=40)
     has_cnic: bool | None = None
     domicile_district: str | None = Field(default=None, max_length=120)
     domicile_province: str | None = Field(default=None, max_length=120)

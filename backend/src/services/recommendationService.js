@@ -16,6 +16,8 @@ const RECOMMENDATION_REQUIRED = [
   { key: 'fieldOfStudy', label: 'Field of study' },
   { key: 'district', label: 'District' },
   { key: 'cgpa', label: 'CGPA' },
+  { key: 'nationality', label: 'Nationality' },
+  { key: 'graduationStatus', label: 'Graduation status' },
 ];
 
 const COMPLETENESS_FIELDS = [

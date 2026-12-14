@@ -212,15 +212,25 @@ No migration or production database update was made during this audit.
 Status: complete.
 
 ### Phase 2: Minimum database migration and approval model
+Status: in progress; fresh-database schema and the idempotent migration foundation are implemented.
 
-Next work:
+Implemented model additions:
 
-- Add profile verification metadata.
-- Add extracted-document data and confirmation state.
-- Add durable eligibility assessments and reasons.
-- Add eligibility/document review approval fields.
-- Add admin audit logging.
-- Add document validity metadata.
+- Student nationality and graduation status fields.
+- Eligibility and document review status/version fields.
+- Preferred-skills table separated from mandatory skills.
+- Private document validity and extraction status metadata.
+- Extracted document data with student confirmation state.
+- Versioned eligibility assessment and reason tables.
+- Opportunity field-change audit table.
+
+Migration:
+
+- `backend/database/migrations/006_ai_feature_phase2.sql`
+- `backend/scripts/migrate-006.js`
+- `npm run db:migrate:006`
+
+The migration has not been run against any database. Existing live database values and opportunity records remain untouched.
 
 ### Phase 3: Document vault and extraction
 

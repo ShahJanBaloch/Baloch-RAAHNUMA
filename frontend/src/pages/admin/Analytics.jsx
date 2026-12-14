@@ -144,7 +144,7 @@ export default function Analytics() {
       featured: item.featured,
       postedAt: item.postedAt,
     }));
-    downloadFile(`raah-e-baloch-opportunities-${todayISO()}.csv`, toCSV(rows));
+    downloadFile(`raah-e-youth-portal-opportunities-${todayISO()}.csv`, toCSV(rows));
     setMessage('Opportunity CSV downloaded.');
   };
 
@@ -159,7 +159,7 @@ export default function Analytics() {
       status: item.status,
       appliedAt: item.appliedAt,
     }));
-    downloadFile(`raah-e-baloch-applications-${todayISO()}.csv`, toCSV(rows));
+    downloadFile(`raah-e-youth-portal-applications-${todayISO()}.csv`, toCSV(rows));
     setMessage('Applications CSV downloaded.');
   };
 
@@ -176,7 +176,7 @@ export default function Analytics() {
       saved: item.saved,
       completeness: `${item.completeness}%`,
     }));
-    downloadFile(`raah-e-baloch-students-${todayISO()}.csv`, toCSV(rows));
+    downloadFile(`raah-e-youth-portal-students-${todayISO()}.csv`, toCSV(rows));
     setMessage('Student CSV downloaded.');
   };
 

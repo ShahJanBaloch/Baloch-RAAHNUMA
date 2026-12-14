@@ -1,4 +1,4 @@
-# RAAHNUMA
+# Raah-E-Youth Portal
 
 Opportunity discovery platform for Balochistan youth: verified scholarships,
 government jobs, internships and training, with eligibility checking, application

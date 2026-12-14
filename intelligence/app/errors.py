@@ -1,4 +1,4 @@
-"""Service errors that map to the RAAHNUMA error envelope."""
+"""Service errors that map to the Raah-E-Youth Portal error envelope."""
 
 from __future__ import annotations
 

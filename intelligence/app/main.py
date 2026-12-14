@@ -29,7 +29,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         version=__version__,
         description=(
             "Deterministic, explainable eligibility, matching, checklist and skill-gap engines "
-            "for RAAHNUMA. All responses use the {success, message, data} envelope."
+            "for Raah-E-Youth Portal. All responses use the {success, message, data} envelope."
         ),
         docs_url="/docs",
         redoc_url="/redoc",

@@ -66,7 +66,7 @@ export default function Feedback() {
       <header>
         <h1 className="text-3xl font-bold text-primary">Share your feedback</h1>
         <p className="mt-2 text-slate-600">
-          Help us improve Raah-e-Baloch. Participation is voluntary and you can skip any question.
+          Help us improve Raah-E-Youth Portal. Participation is voluntary and you can skip any question.
         </p>
         <p className="mt-2 rounded-lg bg-slate-100 p-3 text-xs text-slate-600">
           Please do not include your name, CNIC, phone number or other personal details. Your comments

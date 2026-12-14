@@ -38,7 +38,7 @@ async function register({ name, email, password }) {
          VALUES (?, ?, ?, 'info', ?)`,
         [
           userId,
-          'Welcome to RAAHNUMA',
+          'Welcome to Raah-E-Youth Portal',
           'Add your education and skills to unlock eligibility checks and better matches.',
           '/student/profile',
         ],

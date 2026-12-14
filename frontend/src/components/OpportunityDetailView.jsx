@@ -107,7 +107,7 @@ export default function OpportunityDetailView({ opportunity, backTo, backLabel =
       {extra}
 
       <p className="mt-6 text-xs text-slate-500">
-        Raah-e-Baloch links to official portals for verification. Always confirm the live opening, eligibility and deadline on the
+        Raah-E-Youth Portal links to official portals for verification. Always confirm the live opening, eligibility and deadline on the
         source website before applying.
       </p>
     </article>

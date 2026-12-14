@@ -1,4 +1,4 @@
-# RAAHNUMA Database Design — Module 3A
+# Raah-E-Youth Portal Database Design — Module 3A
 
 MySQL 8.0+ · InnoDB · `utf8mb4_unicode_ci` · one schema shared by the Node.js API
 and the Python intelligence service.

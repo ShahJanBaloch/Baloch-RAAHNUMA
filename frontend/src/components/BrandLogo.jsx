@@ -13,7 +13,7 @@ export default function BrandLogo({ to = '/', subtitle, size = 'md', onClick, cl
   const subColor = onDark ? 'text-slate-300' : 'text-slate-500';
 
   return (
-    <Link to={to} onClick={onClick} className={`flex items-center gap-2.5 ${className}`} aria-label="Raah-e-Baloch home">
+    <Link to={to} onClick={onClick} className={`flex items-center gap-2.5 ${className}`} aria-label="Raah-E-Youth Portal home">
       <span className={`flex shrink-0 items-center justify-center overflow-hidden bg-white ring-1 ring-black/5 ${styles.box}`}>
         <img
           src="/images/brand/raah-e-baloch-emblem.png"
@@ -23,7 +23,7 @@ export default function BrandLogo({ to = '/', subtitle, size = 'md', onClick, cl
         />
       </span>
       <span className="leading-tight">
-        <span className={`block font-extrabold tracking-tight ${nameColor} ${styles.name}`}>Raah-e-Baloch</span>
+        <span className={`block font-extrabold tracking-tight ${nameColor} ${styles.name}`}>Raah-E-Youth Portal</span>
         {subtitle ? (
           <span className={`block font-semibold uppercase tracking-[0.16em] ${subColor} ${styles.sub}`}>{subtitle}</span>
         ) : null}

@@ -134,7 +134,7 @@ export default function Profile() {
         <div>
           <h1 className="text-3xl font-bold text-primary">My profile</h1>
           <p className="mt-1 text-slate-600">
-            Keep your academic and domicile details current. Raah-e-Baloch uses them only to check which
+            Keep your academic and domicile details current. Raah-E-Youth Portal uses them only to check which
             opportunities you may be eligible for.
           </p>
         </div>

@@ -151,7 +151,7 @@ def generate_checklist(
 
     if not opportunity.required_documents:
         notes.append(
-            "The provider has not published a document list. No documents are marked mandatory by RAAHNUMA; "
+            "The provider has not published a document list. No documents are marked mandatory by Raah-E-Youth Portal; "
             "confirm the requirements on the official source."
         )
 

@@ -1,4 +1,4 @@
-# RAAHNUMA Intelligence Service
+# Raah-E-Youth Portal Intelligence Service
 
 Deterministic Python engines behind eligibility, matching, application
 checklists and skill-gap analysis. The service is **internal-only**: the React
@@ -229,7 +229,7 @@ optional similarity aid, not an AI decision-maker.
 ## 7. Checklist logic
 
 - Only the provider's published `opportunity_documents` become items;
-  `mandatory` maps to required/optional. RAAHNUMA never invents a mandatory
+  `mandatory` maps to required/optional. Raah-E-Youth Portal never invents a mandatory
   document.
 - Duplicate document names are collapsed case-insensitively.
 - Guidance is attached for common documents (transcript, degree/enrolment,

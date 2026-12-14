@@ -1,5 +1,5 @@
 // src/pages/student/PrepareApplication.jsx
-// Guided preparation flow. Raah-e-Baloch never submits the application: the
+// Guided preparation flow. Raah-E-Youth Portal never submits the application: the
 // final step redirects to the provider's official website and the student
 // records what they submitted themselves.
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
@@ -54,7 +54,7 @@ const ELIGIBILITY_LABELS = {
 };
 
 const CONFIRM_LEAVING =
-  'You are leaving Raah-e-Baloch and will apply on the official website. Raah-e-Baloch does not submit it on your behalf.';
+  'You are leaving Raah-E-Youth Portal and will apply on the official website. Raah-E-Youth Portal does not submit it on your behalf.';
 
 const normalizeType = value => String(value || '').trim().toLowerCase();
 
@@ -607,10 +607,10 @@ export default function PrepareApplication() {
 
         <div className="rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900">
           <p className="flex items-center gap-2 font-semibold">
-            <FaInfoCircle aria-hidden="true" /> Raah-e-Baloch does not submit applications on your behalf
+            <FaInfoCircle aria-hidden="true" /> Raah-E-Youth Portal does not submit applications on your behalf
           </p>
           <p className="mt-1">
-            You are leaving Raah-e-Baloch and will apply on the official website. Raah-e-Baloch does not submit it on
+            You are leaving Raah-E-Youth Portal and will apply on the official website. Raah-E-Youth Portal does not submit it on
             your behalf. Return here afterwards to record what you submitted.
           </p>
         </div>
@@ -741,7 +741,7 @@ export default function PrepareApplication() {
             <FaShieldAlt aria-hidden="true" /> Current tracker status: {statusLabel}
           </p>
           <p className="mt-1">
-            Opening the official page is logged for your reference only. Raah-e-Baloch never marks you as applied until
+            Opening the official page is logged for your reference only. Raah-E-Youth Portal never marks you as applied until
             you record it above.
           </p>
         </div>
@@ -848,7 +848,7 @@ export default function PrepareApplication() {
       </section>
 
       <p className="text-xs text-slate-500">
-        Raah-e-Baloch is a discovery and tracking platform. It does not submit applications or communicate with providers
+        Raah-E-Youth Portal is a discovery and tracking platform. It does not submit applications or communicate with providers
         on your behalf.
       </p>
     </section>

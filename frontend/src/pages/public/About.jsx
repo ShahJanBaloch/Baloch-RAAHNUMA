@@ -18,13 +18,13 @@ export default function About() {
         <div className="inline-flex w-fit rounded-2xl bg-white p-3 shadow-sm ring-1 ring-sand">
           <img
             src="/images/brand/raah-e-baloch-emblem.png"
-            alt="Raah-e-Baloch emblem"
+            alt="Raah-E-Youth Portal emblem"
             className="h-20 w-20 object-contain"
           />
         </div>
         <div>
           <p className="text-sm font-semibold uppercase tracking-wide text-secondary">About</p>
-          <h1 className="mt-1 text-3xl font-bold text-primary sm:text-4xl">Raah-e-Baloch</h1>
+          <h1 className="mt-1 text-3xl font-bold text-primary sm:text-4xl">Raah-E-Youth Portal</h1>
           <p className="mt-3 text-lg text-slate-600">
             A Balochistan youth opportunity and guidance platform — a single place to discover, evaluate and track verified
             opportunities for students, graduates and job seekers.

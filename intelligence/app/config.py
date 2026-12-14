@@ -21,7 +21,7 @@ def _optional(value: str | None) -> str | None:
 
 @dataclass(frozen=True)
 class Settings:
-    app_name: str = "RAAHNUMA Intelligence Service"
+    app_name: str = "Raah-E-Youth Portal Intelligence Service"
     environment: str = "development"
     host: str = "127.0.0.1"
     port: int = 8001
@@ -59,7 +59,7 @@ class Settings:
 @lru_cache
 def get_settings() -> Settings:
     return Settings(
-        app_name=os.environ.get("INTELLIGENCE_APP_NAME", "RAAHNUMA Intelligence Service"),
+        app_name=os.environ.get("INTELLIGENCE_APP_NAME", "Raah-E-Youth Portal Intelligence Service"),
         environment=os.environ.get("INTELLIGENCE_ENV", "development"),
         host=os.environ.get("INTELLIGENCE_HOST", "127.0.0.1"),
         port=int(os.environ.get("INTELLIGENCE_PORT", "8001")),

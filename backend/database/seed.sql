@@ -1,4 +1,4 @@
--- RAAHNUMA demo seed data (MySQL 8.0+)
+-- Raah-E-Youth Portal demo seed data (MySQL 8.0+)
 -- Run by `npm run db:init` (which first creates demo users via bcrypt) or `npm run db:seed`.
 -- Every statement is idempotent so the file can be re-run safely.
 --
@@ -278,5 +278,5 @@ INSERT IGNORE INTO notifications (id, student_id, title, body, type, link, is_re
   (1, 1, 'Deadline approaching', 'HEC Need-Based Scholarship closes on 31 Jan 2027.', 'deadline', '/student/opportunity/5', 0, '2026-11-27 08:00:00'),
   (2, 1, 'You have been shortlisted', 'Hult Prize on-campus round shortlisted your team.', 'success', '/student/applications', 0, '2026-11-26 08:00:00'),
   (3, 1, 'Missing documents', 'Add your transcript to the BrightSpyre M&E internship checklist.', 'document', '/student/checklist/5002', 0, '2026-11-24 08:00:00'),
-  (4, 1, 'Welcome to RAAHNUMA', 'Complete your profile and skills to get better matches.', 'info', '/student/profile', 1, '2026-11-01 08:00:00'),
+  (4, 1, 'Welcome to Raah-E-Youth Portal', 'Complete your profile and skills to get better matches.', 'info', '/student/profile', 1, '2026-11-01 08:00:00'),
   (5, 3, 'Internship confirmed', 'Your Software Engineering internship has been accepted.', 'success', '/student/applications', 0, '2026-11-22 08:00:00');

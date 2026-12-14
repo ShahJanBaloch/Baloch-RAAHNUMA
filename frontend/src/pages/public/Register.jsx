@@ -69,7 +69,7 @@ export default function Register() {
   return (
     <div className="mx-auto max-w-lg py-6">
       <BrandLogo onDark={false} subtitle="Opportunity platform" className="mb-6" />
-      <h1 className="text-3xl font-bold text-primary">Create your Raah-e-Baloch account</h1>
+      <h1 className="text-3xl font-bold text-primary">Create your Raah-E-Youth Portal account</h1>
       <p className="mt-2 text-slate-600">Student accounts are free and take less than a minute.</p>
 
       <form onSubmit={handleSubmit(onSubmit)} noValidate className="mt-6 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">

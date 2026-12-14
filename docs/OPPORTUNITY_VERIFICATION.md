@@ -1,6 +1,6 @@
 # Opportunity Research and Verification
 
-RAAHNUMA publishes scholarships, internships, jobs, fellowships, training
+Raah-E-Youth Portal publishes scholarships, internships, jobs, fellowships, training
 programmes and competitions for young people in Balochistan. A listing is only
 trustworthy if a human can point to the exact provider page that supports every
 claim. This document defines how records are researched, imported, reviewed and

@@ -56,7 +56,7 @@ function NotFound() {
     <main className="mx-auto max-w-xl px-6 py-24 text-center">
       <p className="font-semibold text-secondary">404 · Page not found</p>
       <h1 className="mt-3 text-3xl font-bold text-primary">This route doesn’t exist</h1>
-      <p className="mt-3 text-slate-600">Check the address or return to the Raah-e-Baloch home page.</p>
+      <p className="mt-3 text-slate-600">Check the address or return to the Raah-E-Youth Portal home page.</p>
       <div className="mt-6 flex justify-center gap-3">
         <Link to="/" className="rounded-lg bg-primary px-5 py-3 font-semibold text-white">Go home</Link>
         <Link to="/opportunities" className="rounded-lg border border-slate-300 px-5 py-3 font-semibold text-slate-700">Browse opportunities</Link>

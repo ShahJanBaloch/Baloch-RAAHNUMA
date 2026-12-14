@@ -36,7 +36,7 @@ export default function Sources() {
         <p className="text-sm font-semibold uppercase tracking-wide text-secondary">Verification library</p>
         <h1 className="mt-1 text-3xl font-bold text-primary">Verified opportunity portals</h1>
         <p className="mt-2 max-w-2xl text-slate-600">
-          These are the official platforms Raah-e-Baloch links to. Open any portal to browse live openings and verify details directly
+          These are the official platforms Raah-E-Youth Portal links to. Open any portal to browse live openings and verify details directly
           at the source.
         </p>
       </header>

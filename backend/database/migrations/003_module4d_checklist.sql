@@ -1,4 +1,4 @@
--- RAAHNUMA migration 003 — checklist metadata for the intelligence service
+-- Raah-E-Youth Portal migration 003 — checklist metadata for the intelligence service
 -- Run ONCE against a database that already applied 001 and 002.
 -- Fresh databases do not need this file: database/schema.sql contains the
 -- final structure.

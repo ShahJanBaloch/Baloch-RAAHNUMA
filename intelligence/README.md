@@ -1,4 +1,4 @@
-# RAAHNUMA Intelligence Service
+# Raah-E-Youth Portal Intelligence Service
 
 FastAPI service for eligibility, matching, application checklists, skill-gap
 analysis and anonymous feedback analysis. It is **internal-only**: browsers call

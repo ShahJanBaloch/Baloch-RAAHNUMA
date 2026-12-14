@@ -67,7 +67,7 @@ async function run() {
   const opportunity = await opportunityService.create(
     {
       title: `Cloud connectivity check ${suffix}`,
-      organization: 'RAAHNUMA Verification',
+      organization: 'Raah-E-Youth Portal Verification',
       description: 'Temporary listing created by scripts/verify-cloud-db.js to prove that writes reach the configured MySQL database.',
       category: 'Training',
       location: 'Quetta',

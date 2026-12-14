@@ -152,7 +152,7 @@ export default function MyDocuments() {
       <p className="flex items-start gap-2 rounded-xl border border-slate-200 bg-white p-4 text-sm text-slate-600 shadow-sm">
         <FaLock className="mt-0.5 shrink-0 text-secondary" aria-hidden="true" />
         <span>
-          Your documents are private and only visible to you. Raah-e-Baloch stores them so you can prepare, but never
+          Your documents are private and only visible to you. Raah-E-Youth Portal stores them so you can prepare, but never
           sends them to providers. You submit documents yourself through the official application channel.
         </span>
       </p>

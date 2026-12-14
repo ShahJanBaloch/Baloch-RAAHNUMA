@@ -51,7 +51,7 @@ const HOW_IT_WORKS = [
   {
     icon: FaCheckCircle,
     title: 'Apply on the official website',
-    text: 'Raah-e-Baloch never submits applications — you apply directly with the provider, then record your progress here.',
+    text: 'Raah-E-Youth Portal never submits applications — you apply directly with the provider, then record your progress here.',
   },
 ];
 
@@ -560,7 +560,7 @@ export default function StudentDashboard() {
       <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
         <SectionHeading title="Application Preparation Progress" to="/student/applications" action="Open tracker" />
         <p className="mt-1 text-sm text-slate-500">
-          Progress is recorded from what you report — Raah-e-Baloch does not submit or track applications with providers.
+          Progress is recorded from what you report — Raah-E-Youth Portal does not submit or track applications with providers.
         </p>
         {progressItems.length ? (
           <ul className="mt-4 divide-y divide-slate-100">
@@ -623,7 +623,7 @@ export default function StudentDashboard() {
         </div>
         <p className="mt-4 flex items-start gap-2 rounded-lg bg-slate-50 p-3 text-xs text-slate-600">
           <FaInfoCircle className="mt-0.5 shrink-0 text-secondary" aria-hidden="true" />
-          Raah-e-Baloch is a discovery and tracking platform. We redirect you to the official provider website and never
+          Raah-E-Youth Portal is a discovery and tracking platform. We redirect you to the official provider website and never
           submit an application on your behalf.
         </p>
       </section>

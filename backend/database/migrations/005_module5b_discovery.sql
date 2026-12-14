@@ -1,4 +1,4 @@
--- RAAHNUMA migration 005 — Module 5B discovery & tracking
+-- Raah-E-Youth Portal migration 005 — Module 5B discovery & tracking
 -- Existing databases: prefer `npm run db:migrate:5b` (idempotent, checks
 -- information_schema, back-fills legacy applications). This file is the
 -- equivalent reference script for DBAs.

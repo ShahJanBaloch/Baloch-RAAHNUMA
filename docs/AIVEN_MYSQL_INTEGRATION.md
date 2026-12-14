@@ -1,4 +1,4 @@
-# Connecting RAAHNUMA to Aiven for MySQL
+# Connecting Raah-E-Youth Portal to Aiven for MySQL
 
 Module 3B · `mysql2/promise` · TLS with certificate verification · Express health check
 
@@ -226,7 +226,7 @@ certificate for `127.0.0.1`, then start MySQL with them:
 ```bash
 mkdir -p /tmp/raahnumah-certs && cd /tmp/raahnumah-certs
 openssl req -x509 -newkey rsa:2048 -nodes -days 365 \
-  -keyout ca-key.pem -out ca.pem -subj "/CN=RAAHNUMA Local Test CA"
+  -keyout ca-key.pem -out ca.pem -subj "/CN=Raah-E-Youth Portal Local Test CA"
 openssl req -newkey rsa:2048 -nodes -keyout server-key.pem -out server.csr \
   -subj "/CN=127.0.0.1"
 printf "subjectAltName=IP:127.0.0.1\n" > server.ext

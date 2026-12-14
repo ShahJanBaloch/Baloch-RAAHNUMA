@@ -84,7 +84,7 @@ export default function ProgressReview() {
           <p className="text-sm font-semibold uppercase tracking-wide text-secondary">Tracking</p>
           <h1 className="mt-1 text-3xl font-bold text-primary">Progress review</h1>
           <p className="mt-2 max-w-3xl text-slate-600">
-            Read-only view of the progress students report on official portals. Raah-e-Baloch does not submit
+            Read-only view of the progress students report on official portals. Raah-E-Youth Portal does not submit
             applications, and admins are not the selection authority, so a review note never overwrites the
             student-reported status.
           </p>

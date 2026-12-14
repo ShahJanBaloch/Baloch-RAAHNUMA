@@ -1,5 +1,5 @@
 // src/services/progressService.js
-// Student-reported external application progress. Raah-e-Baloch never submits
+// Student-reported external application progress. Raah-E-Youth Portal never submits
 // an application; these statuses record what the student reports and are
 // labelled accordingly. Opening the official portal is logged but never
 // auto-marks an application as submitted.
@@ -231,7 +231,7 @@ async function history(studentId, opportunityId) {
     toStatus: row.to_status,
     note: row.note || '',
     actorType: row.actor_type,
-    actorName: row.actor_name || (row.actor_type === 'system' ? 'Raah-e-Baloch' : null),
+    actorName: row.actor_name || (row.actor_type === 'system' ? 'Raah-E-Youth Portal' : null),
     createdAt: row.created_at,
   }));
 }

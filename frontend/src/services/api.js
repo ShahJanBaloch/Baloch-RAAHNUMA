@@ -1,6 +1,6 @@
 // src/services/api.js
 /**
- * Single service layer for Raah-e-Baloch.
+ * Single service layer for Raah-E-Youth Portal.
  *
  * Every page talks to these functions only. Each function has:
  *   1. a mock implementation backed by localStorage + src/mock/data.js
@@ -252,7 +252,7 @@ export const authService = {
       {
         id: `welcome-${newUser.id}`,
         studentId: newUser.id,
-        title: 'Welcome to Raah-e-Baloch',
+        title: 'Welcome to Raah-E-Youth Portal',
         text: 'Add your education and skills to unlock eligibility checks and better matches.',
         type: 'info',
         read: false,

@@ -1,6 +1,6 @@
-# Full-Stack Integration Report — RAAHNUMA / Raah-e-Baloch (Module 5A)
+# Full-Stack Integration Report — Raah-E-Youth Portal (Module 5A)
 
-**Date:** 28 November 2026 · re-verified **30 November 2026** after the Raah-e-Baloch rename and the registration/CORS fix
+**Date:** 28 November 2026 · re-verified **30 November 2026** after the previous brand refresh and the registration/CORS fix
 **Scope:** Connect the existing React app, Express API, MySQL 8 database, and FastAPI intelligence service — without rebuilding any module.
 **Environment verified:** Windows 10/11 x64, Node v24.22.1, Python 3.14.4, MySQL 8 on `127.0.0.1:3306`, Chrome (CDP)
 **Live endpoints:** React `http://localhost:5101` or `http://localhost:5102` (Vite fallback) → Express `http://localhost:5000` → MySQL → FastAPI `http://127.0.0.1:8001`
@@ -262,7 +262,7 @@ No known open defect remains in the tested flows.
 
 ## 10. Re-verification — 30 November 2026
 
-After the Raah-e-Baloch rename, the CORS allowlist change, and the defects above
+After the previous brand refresh, the CORS allowlist change, and the defects above
 were fixed, the whole Module 5A journey was re-run against the live stack
 (MySQL → FastAPI 8001 → Express 5000 → React 5102).
 

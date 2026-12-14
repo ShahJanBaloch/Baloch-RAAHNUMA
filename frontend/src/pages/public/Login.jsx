@@ -155,7 +155,7 @@ export default function Login() {
           <p className="mt-1">
             {USE_MOCK
               ? 'Mock mode stores accounts and applications in your browser. Reset everything from Account settings at any time.'
-              : 'Your session token stays in this browser; profile, saved and application data are stored on the Raah-e-Baloch server.'}
+              : 'Your session token stays in this browser; profile, saved and application data are stored on the Raah-E-Youth Portal server.'}
           </p>
         </div>
       </aside>

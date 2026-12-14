@@ -1,5 +1,5 @@
 // src/pages/student/OpportunityDetail.jsx
-// Full opportunity detail for students. Raah-e-Baloch never submits
+// Full opportunity detail for students. Raah-E-Youth Portal never submits
 // applications: students prepare documents here and apply on the provider's
 // official website, then record their own progress.
 import React, { useCallback, useEffect, useState } from 'react';
@@ -47,7 +47,7 @@ const VERIFICATION_LABELS = {
 };
 
 const CONFIRM_LEAVING =
-  'You are leaving Raah-e-Baloch and will apply on the official website. Raah-e-Baloch does not submit it on your behalf.';
+  'You are leaving Raah-E-Youth Portal and will apply on the official website. Raah-E-Youth Portal does not submit it on your behalf.';
 
 function MetaItem({ icon, label, value }) {
   return (
@@ -363,7 +363,7 @@ export default function StudentOpportunity() {
         <p className="mt-3 flex items-start gap-2 rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900">
           <FaInfoCircle className="mt-0.5 shrink-0" aria-hidden="true" />
           <span>
-            <strong>Raah-e-Baloch does not submit applications on your behalf.</strong> We help you discover the
+            <strong>Raah-E-Youth Portal does not submit applications on your behalf.</strong> We help you discover the
             opportunity and prepare your documents. You apply directly on the provider&apos;s official website.
           </span>
         </p>

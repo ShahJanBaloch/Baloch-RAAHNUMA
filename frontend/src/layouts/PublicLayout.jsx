@@ -15,15 +15,17 @@ export default function PublicLayout() {
       <footer className="bg-primary text-slate-200">
         <div className="mx-auto grid max-w-7xl gap-8 px-4 py-10 sm:grid-cols-2 lg:grid-cols-4">
           <div>
-            <div className="inline-flex rounded-xl bg-white p-3 shadow-sm">
+            <div className="inline-flex items-center gap-3 rounded-xl bg-white p-3 shadow-sm">
               <img
-                src="/images/brand/raah-e-baloch-lockup.png"
-                alt="Raah-e-Baloch — Guiding Balochistan's Next Generation"
-                className="h-20 w-auto"
+                src="/images/brand/raah-e-baloch-emblem.png"
+                alt=""
+                aria-hidden="true"
+                className="h-16 w-16 shrink-0"
               />
+              <span className="max-w-48 text-lg font-bold leading-tight text-primary">Raah-E-Youth Portal</span>
             </div>
             <p className="mt-3 text-sm text-slate-300">
-              Raah-e-Baloch is a Balochistan youth opportunity and guidance platform. Verified scholarships, internships,
+              Raah-E-Youth Portal is a Balochistan youth opportunity and guidance platform. Verified scholarships, internships,
               jobs, fellowships, training and competitions in one place.
             </p>
           </div>
@@ -51,12 +53,12 @@ export default function PublicLayout() {
               <li><Link to="/login" className="hover:text-accent">Log in</Link></li>
               <li><Link to="/register" className="hover:text-accent">Create account</Link></li>
               <li><Link to="/sources" className="hover:text-accent">Source verification</Link></li>
-              <li><Link to="/about" className="hover:text-accent">About Raah-e-Baloch</Link></li>
+              <li><Link to="/about" className="hover:text-accent">About Raah-E-Youth Portal</Link></li>
             </ul>
           </div>
         </div>
         <div className="border-t border-white/10 py-4 text-center text-xs text-slate-400">
-          © {new Date().getFullYear()} Raah-e-Baloch. Listings link to official portals — always verify the live opening on the source site.
+          © {new Date().getFullYear()} Raah-E-Youth Portal. Listings link to official portals — always verify the live opening on the source site.
         </div>
       </footer>
     </div>

@@ -56,7 +56,7 @@ app.get('/api/health', async (req, res) => {
 });
 
 app.get('/', (req, res) => {
-  res.json({ name: 'RAAHNUMA API', version: '1.0.0', health: '/api/health' });
+  res.json({ name: 'Raah-E-Youth Portal API', version: '1.0.0', health: '/api/health' });
 });
 
 app.use('/api', routes);

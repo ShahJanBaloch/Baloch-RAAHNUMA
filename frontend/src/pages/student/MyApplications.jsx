@@ -66,7 +66,7 @@ export default function MyApplications() {
       <header>
         <h1 className="text-3xl font-bold text-primary">My Application Progress</h1>
         <p className="mt-2 max-w-3xl text-slate-600">
-          Raah-e-Baloch helps you discover opportunities and prepare documents. Applications are submitted on the
+          Raah-E-Youth Portal helps you discover opportunities and prepare documents. Applications are submitted on the
           official website of each provider, so the statuses below are recorded by you as things move forward.
         </p>
       </header>
@@ -85,7 +85,7 @@ export default function MyApplications() {
         <EmptyState
           icon={<FaClipboardCheck />}
           title="No application progress tracked yet"
-          description="Tracking starts when you begin preparing documents for an opportunity or record that you applied on an official website. Raah-e-Baloch never submits applications for you."
+          description="Tracking starts when you begin preparing documents for an opportunity or record that you applied on an official website. Raah-E-Youth Portal never submits applications for you."
           action={
             <Link to="/student/explore" className="rounded-lg bg-primary px-4 py-2 font-semibold text-white">
               Explore opportunities
@@ -144,7 +144,7 @@ export default function MyApplications() {
 
                   {entry.isStudentReported && (
                     <p className="mt-3 rounded-lg bg-slate-50 p-2.5 text-xs text-slate-600">
-                      You reported this step yourself. Raah-e-Baloch does not submit applications and does not receive
+                      You reported this step yourself. Raah-E-Youth Portal does not submit applications and does not receive
                       decisions from providers, so update this status whenever the provider contacts you.
                     </p>
                   )}
@@ -221,7 +221,7 @@ export default function MyApplications() {
           </div>
 
           <p className="rounded-xl border border-slate-200 bg-white p-5 text-sm text-slate-600 shadow-sm">
-            Raah-e-Baloch is a discovery and tracking tool. It does not submit applications, upload documents to
+            Raah-E-Youth Portal is a discovery and tracking tool. It does not submit applications, upload documents to
             providers, or receive official results. Always apply through the provider&apos;s official website.
           </p>
         </>

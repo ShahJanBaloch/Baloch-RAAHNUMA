@@ -835,7 +835,7 @@ export const mockNotifications = [
   {
     id: 'n4',
     studentId: 1,
-    title: 'Welcome to Raah-e-Baloch',
+    title: 'Welcome to Raah-E-Youth Portal',
     text: 'Complete your profile and skills to get better matches.',
     type: 'info',
     read: true,

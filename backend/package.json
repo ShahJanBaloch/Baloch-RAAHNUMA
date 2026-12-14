@@ -2,7 +2,7 @@
   "name": "raahnumah-backend",
   "version": "1.0.0",
   "private": true,
-  "description": "RAAHNUMA REST API — opportunities, students, applications and admin reporting.",
+  "description": "Raah-E-Youth Portal REST API — opportunities, students, applications and admin reporting.",
   "main": "src/server.js",
   "scripts": {
     "start": "node src/server.js",

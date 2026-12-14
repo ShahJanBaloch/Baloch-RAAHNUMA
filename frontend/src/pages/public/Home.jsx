@@ -134,7 +134,7 @@ export default function Home() {
         <div className="relative px-6 py-16 sm:px-10 sm:py-20 lg:py-24">
           <div className="max-w-2xl">
             <p className="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-sand ring-1 ring-white/20 backdrop-blur">
-              Raah-e-Baloch · Balochistan opportunity platform
+              Raah-E-Youth Portal · Balochistan opportunity platform
             </p>
             <h1 className="mt-6 text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl lg:text-6xl">
               Guiding Balochistan&rsquo;s <span className="text-sand">next generation</span>
@@ -354,7 +354,7 @@ export default function Home() {
           <div>
             <p className="text-sm font-semibold uppercase tracking-wide text-copper">Verify before you apply</p>
             <h2 className="mt-1 text-2xl font-bold text-primary sm:text-3xl">Official portals for details</h2>
-            <p className="mt-1 text-sm text-slate-600">Visit the official source to confirm eligibility, deadlines and application steps. Raah-e-Baloch does not submit applications on your behalf.</p>
+            <p className="mt-1 text-sm text-slate-600">Visit the official source to confirm eligibility, deadlines and application steps. Raah-E-Youth Portal does not submit applications on your behalf.</p>
           </div>
           <Link to="/sources" className="text-sm font-semibold text-secondary hover:underline">All verified portals →</Link>
         </div>
@@ -398,7 +398,7 @@ export default function Home() {
           <h2 className="mt-2 text-2xl font-bold sm:text-4xl">Rooted in Balochistan. Open to the world.</h2>
           <p className="mt-4 text-slate-100">
             From the Makran coast and the rock formations of Hingol to the geometric craft of Balochi embroidery, this land has
-            always been about craft, resilience and possibility. Raah-e-Baloch connects that heritage to the next generation of
+            always been about craft, resilience and possibility. Raah-E-Youth Portal connects that heritage to the next generation of
             students, technicians and professionals.
           </p>
           <div className="mt-5 flex flex-wrap gap-2">
@@ -419,7 +419,7 @@ export default function Home() {
 
       {/* How it works */}
       <section className="rounded-3xl border border-sand/80 bg-white p-6 shadow-sm sm:p-8">
-        <h2 className="text-center text-2xl font-bold text-primary sm:text-3xl">How Raah-e-Baloch works</h2>
+        <h2 className="text-center text-2xl font-bold text-primary sm:text-3xl">How Raah-E-Youth Portal works</h2>
         <div className="mt-6 grid gap-5 md:grid-cols-3">
           {[
             { step: '01', title: 'Discover', desc: 'Search verified opportunities by category, deadline and skills.' },

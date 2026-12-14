@@ -1,6 +1,6 @@
-# RAAHNUMA API (Modules 2A–8A)
+# Raah-E-Youth Portal API (Modules 2A–8A)
 
-REST backend for the RAAHNUMA opportunity platform: student accounts, verified
+REST backend for the Raah-E-Youth Portal opportunity platform: student accounts, verified
 opportunity listings, application tracking, checklists, admin dashboards, a
 student feedback pipeline and a proxy to the Python intelligence service.
 

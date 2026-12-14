@@ -29,7 +29,7 @@ def test_all_module_routes_are_registered(client):
     }
     schema = client.get("/openapi.json").json()
     assert paths <= set(schema["paths"])
-    assert schema["info"]["title"] == "RAAHNUMA Intelligence Service"
+    assert schema["info"]["title"] == "Raah-E-Youth Portal Intelligence Service"
     assert client.get("/docs").status_code == 200
 
 

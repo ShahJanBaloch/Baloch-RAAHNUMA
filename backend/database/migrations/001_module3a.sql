@@ -1,4 +1,4 @@
--- RAAHNUMA migration 001 — Module 3A database additions
+-- Raah-E-Youth Portal migration 001 — Module 3A database additions
 -- Run ONCE against a database created before Module 3A:
 --   mysql --host <host> --port <port> --user <user> -p <database> < migrations/001_module3a.sql
 -- Fresh databases do not need this file: database/schema.sql already contains

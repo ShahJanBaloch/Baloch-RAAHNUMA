@@ -22,7 +22,7 @@ async function start() {
   }
 
   const server = app.listen(env.PORT, () => {
-    console.log(`[api] RAAHNUMA API listening on http://localhost:${env.PORT} (${env.NODE_ENV})`);
+    console.log(`[api] Raah-E-Youth Portal API listening on http://localhost:${env.PORT} (${env.NODE_ENV})`);
     console.log(`[api] health check: http://localhost:${env.PORT}/api/health`);
   });
 

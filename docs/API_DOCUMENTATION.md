@@ -1,4 +1,4 @@
-# RAAHNUMA REST API — Reference
+# Raah-E-Youth Portal REST API — Reference
 
 Version `1.0.0` · Express 4 · MySQL 8 · JWT + bcrypt
 
@@ -190,7 +190,7 @@ Public. `GET http://localhost:5000/` — not under `/api`.
 {
   "success": true,
   "message": "Operation successful.",
-  "data": { "name": "RAAHNUMA API", "version": "1.0.0", "health": "/api/health" }
+  "data": { "name": "Raah-E-Youth Portal API", "version": "1.0.0", "health": "/api/health" }
 }
 ```
 

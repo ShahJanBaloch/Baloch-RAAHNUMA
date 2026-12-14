@@ -1,4 +1,4 @@
-# Feedback & Product Validation Report — RAAHNUMA (Module 7A)
+# Feedback & Product Validation Report — Raah-E-Youth Portal (Module 7A)
 
 **Date:** 28 November 2026
 **Instrument:** Student feedback form → `POST /api/feedback` → MySQL `feedback_submissions` → admin analytics → optional Python text analysis
@@ -99,7 +99,7 @@ No claim of statistical significance is made anywhere in the output, and none sh
 | Do admin aggregates compute correctly? | Yes | Values reconcile with a direct SQL query |
 | Can students read only their own feedback? | Yes | `/api/feedback/my` requires a student session |
 | Is feedback free of stored identity? | Yes | Schema and query projections confirmed |
-| Is RAAHNUMA easy to use for Balochistan students? | **No** | No student has used it yet |
+| Is Raah-E-Youth Portal easy to use for Balochistan students? | **No** | No student has used it yet |
 | Which feature is most valuable to students? | **No** | QA rows only |
 | Are eligibility explanations clear to real students? | **No** | QA rows only |
 | Is satisfaction above target? | **No** | No genuine data |

@@ -1,4 +1,4 @@
--- RAAHNUMA database schema (MySQL 8.0+)
+-- Raah-E-Youth Portal database schema (MySQL 8.0+)
 -- Executed by `npm run db:init`. Safe to re-run: every object is IF NOT EXISTS.
 
 CREATE TABLE IF NOT EXISTS users (

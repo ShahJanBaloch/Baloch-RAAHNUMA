@@ -1,4 +1,4 @@
--- RAAHNUMA migration 002 — Module 4A opportunity research & verification
+-- Raah-E-Youth Portal migration 002 — Module 4A opportunity research & verification
 -- Run ONCE against a database created with schema.sql before Module 4A:
 --   mysql --host <host> --port <port> --user <user> -p <database> < migrations/002_module4a.sql
 -- Fresh databases do not need this file: database/schema.sql already contains

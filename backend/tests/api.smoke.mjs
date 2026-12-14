@@ -593,7 +593,7 @@ try {
       token: state.adminToken,
       body: {
         title: state.createdOpportunityTitle,
-        organization: 'RAAHNUMA Test Office',
+        organization: 'Raah-E-Youth Portal Test Office',
         description: 'A listing created by the automated API smoke test to verify admin CRUD.',
         category: 'Training',
         location: 'Quetta',
@@ -717,7 +717,7 @@ try {
       token: state.adminToken,
       body: {
         title: `Verification Workflow ${Date.now()}`,
-        organization: 'RAAHNUMA Test Office',
+        organization: 'Raah-E-Youth Portal Test Office',
         description: 'A listing used to exercise the admin verification workflow end to end.',
         category: 'Scholarship',
         location: 'Quetta',

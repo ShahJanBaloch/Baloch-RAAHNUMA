@@ -229,7 +229,7 @@ const pickToken = json => json?.data?.token || json?.token || null;
     token: adminToken,
     body: {
       title,
-      organization: 'RAAHNUMA QA',
+      organization: 'Raah-E-Youth Portal QA',
       description: 'Temporary listing created by the Module 5A integration test. It is removed at the end of the run.',
       category: 'Internship',
       location: 'Quetta, Balochistan',

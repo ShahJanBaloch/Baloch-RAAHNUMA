@@ -16,7 +16,7 @@ export default function BrandLogo({ to = '/', subtitle, size = 'md', onClick, cl
     <Link to={to} onClick={onClick} className={`flex items-center gap-2.5 ${className}`} aria-label="Raah-E-Youth Portal home">
       <span className={`flex shrink-0 items-center justify-center overflow-hidden bg-white ring-1 ring-black/5 ${styles.box}`}>
         <img
-          src="/images/brand/raah-e-baloch-emblem.png"
+          src="/images/brand/raah-e-youth-portal-emblem.png"
           alt=""
           aria-hidden="true"
           className="h-full w-full object-contain"

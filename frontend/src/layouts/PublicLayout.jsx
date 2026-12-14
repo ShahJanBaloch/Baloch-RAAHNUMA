@@ -17,7 +17,7 @@ export default function PublicLayout() {
           <div>
             <div className="inline-flex items-center gap-3 rounded-xl bg-white p-3 shadow-sm">
               <img
-                src="/images/brand/raah-e-baloch-emblem.png"
+                src="/images/brand/raah-e-youth-portal-emblem.png"
                 alt=""
                 aria-hidden="true"
                 className="h-16 w-16 shrink-0"

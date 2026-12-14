@@ -17,7 +17,7 @@ export default function About() {
       <header className="flex flex-col gap-5 sm:flex-row sm:items-center">
         <div className="inline-flex w-fit rounded-2xl bg-white p-3 shadow-sm ring-1 ring-sand">
           <img
-            src="/images/brand/raah-e-baloch-emblem.png"
+            src="/images/brand/raah-e-youth-portal-emblem.png"
             alt="Raah-E-Youth Portal emblem"
             className="h-20 w-20 object-contain"
           />

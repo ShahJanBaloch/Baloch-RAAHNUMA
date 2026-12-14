@@ -1,6 +1,6 @@
 // scripts/browser-smoke.mjs
 /**
- * Headless-Chrome smoke test for every RAAHNUMA route plus the main
+ * Headless-Chrome smoke test for every Raah-E-Youth Portal route plus the main
  * interactive flows (filters, login, eligibility, checklist, admin form,
  * analytics pipeline and mobile navigation).
  *
@@ -278,7 +278,7 @@ try {
 
   await waitFor("!!document.querySelector('#sourceId option[value=\"njp\"]')", 4000);
   await setField('#title', 'Smoke Test Opportunity');
-  await setField('#organization', 'RAAHNUMA QA');
+  await setField('#organization', 'Raah-E-Youth Portal QA');
   await setField('#location', 'Quetta');
   await setField('#description', 'Automated smoke-test listing used to verify the admin opportunity form and service layer.');
   await setField('#sourceId', 'njp');

@@ -10,6 +10,7 @@
     "db:init": "node scripts/init-db.js",
     "db:seed": "node scripts/init-db.js --seed-only",
     "db:migrate:5b": "node scripts/migrate-5b.js",
+    "db:migrate:006": "node scripts/migrate-006.js",
     "db:verify": "node scripts/verify-cloud-db.js",
     "db:research": "node scripts/import-research.js",
     "db:research:dry": "node scripts/import-research.js --dry-run",

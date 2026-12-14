@@ -978,6 +978,17 @@ try {
       const payload = await response.json();
       assert.equal(payload.error.code, 'INTELLIGENCE_UNAVAILABLE');
       assert.ok(!JSON.stringify(payload).includes('127.0.0.1:9'), 'Client response leaked the internal endpoint.');
+
+      const listingsResponse = await fetch(`http://127.0.0.1:${offlinePort}/api/opportunities`, {
+        headers: { Authorization: `Bearer ${state.studentToken}` },
+      });
+      assert.equal(listingsResponse.status, 200, 'A recommendation outage should not hide listings.');
+      const listingsPayload = await listingsResponse.json();
+      assert.ok(Array.isArray(listingsPayload.data) && listingsPayload.data.length > 0);
+      assert.ok(
+        listingsPayload.data.every(item => !Object.hasOwn(item, 'eligibilityLabel')),
+        'Listings should omit personalized labels when the intelligence service is unavailable.',
+      );
     } finally {
       await stopServer(offline);
     }

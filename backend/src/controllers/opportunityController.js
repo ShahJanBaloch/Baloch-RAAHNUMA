@@ -7,8 +7,15 @@ async function list(req, res) {
     req.validatedQuery || {},
     req.user,
   );
-  const decorated =
-    req.user?.role === 'student' ? await recommendationService.labelItems(req.user.id, items) : items;
+  let decorated = items;
+  if (req.user?.role === 'student') {
+    try {
+      decorated = await recommendationService.labelItems(req.user.id, items);
+    } catch (error) {
+      if (!(error.statusCode >= 502 && String(error.code || '').startsWith('INTELLIGENCE_'))) throw error;
+      console.warn('[opportunities] intelligence labels unavailable; returning listings:', error.code);
+    }
+  }
   res.set('X-Total-Count', String(total));
   res.set('X-Page', String(page));
   res.set('X-Page-Size', String(limit));

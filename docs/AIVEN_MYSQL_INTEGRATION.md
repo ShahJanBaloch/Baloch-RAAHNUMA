@@ -344,6 +344,20 @@ the endpoint returns `200` again (mysql2 opens fresh connections on demand).
 Graceful shutdown (`SIGINT`/`SIGTERM`) stops the HTTP server, closes the pool
 and exits; platforms can therefore drain requests safely.
 
+### Vercel frontend and optional intelligence service
+
+- Deploy `frontend/` as the frontend project's root directory. Set
+  `VITE_USE_MOCK=false` and `VITE_API_URL` to the backend deployment URL ending
+  in `/api` (for example, `https://<backend-project>.vercel.app/api`), then
+  redeploy after changing either build variable.
+- `frontend/vercel.json` rewrites direct browser routes to `/index.html`, so
+  refreshing routes such as `/opportunities` continues to load the React app.
+- The Python intelligence service is separate from the Vercel API. Set the
+  backend's `INTELLIGENCE_URL` to its reachable HTTPS URL; the default
+  `http://127.0.0.1:8001` is only suitable when both services share a machine.
+  Opportunity listings remain available during an intelligence outage, but
+  eligibility labels and other intelligence features require that service.
+
 ---
 
 ## 7. Troubleshooting

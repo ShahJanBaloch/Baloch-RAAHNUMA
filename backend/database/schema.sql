@@ -35,6 +35,8 @@ CREATE TABLE IF NOT EXISTS student_profiles (
   has_cnic TINYINT(1) NULL,
   domicile_district VARCHAR(120) NULL,
   domicile_province VARCHAR(120) NULL,
+  nationality VARCHAR(80) NULL,
+  graduation_status ENUM('Studying', 'Graduated', 'Not Applicable') NULL,
   experience_years SMALLINT UNSIGNED NOT NULL DEFAULT 0,
   bio TEXT NULL,
   email_updates TINYINT(1) NOT NULL DEFAULT 1,
@@ -155,6 +157,11 @@ CREATE TABLE IF NOT EXISTS eligibility_rules (
   extra_requirements JSON NULL,
   other_requirements JSON NULL,
   notes TEXT NULL,
+  review_status ENUM('unreviewed', 'pending', 'approved', 'rejected', 'needs_correction')
+    NOT NULL DEFAULT 'unreviewed',
+  criteria_version INT UNSIGNED NOT NULL DEFAULT 1,
+  reviewed_by BIGINT UNSIGNED NULL,
+  reviewed_at DATETIME NULL,
   created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
   updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
   PRIMARY KEY (opportunity_id),
@@ -169,7 +176,8 @@ CREATE TABLE IF NOT EXISTS eligibility_rules (
     AND (eligible_programmes IS NULL OR JSON_VALID(eligible_programmes))
     AND (other_requirements IS NULL OR JSON_VALID(other_requirements))
   ),
-  CONSTRAINT chk_eligibility_semester_range CHECK (semester_min IS NULL OR semester_max IS NULL OR semester_min <= semester_max)
+  CONSTRAINT chk_eligibility_semester_range CHECK (semester_min IS NULL OR semester_max IS NULL OR semester_min <= semester_max),
+  CONSTRAINT fk_eligibility_reviewer FOREIGN KEY (reviewed_by) REFERENCES users (id) ON DELETE SET NULL
 ) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COLLATE = utf8mb4_unicode_ci;
 
 -- Documents the applicant must prepare, as published by the provider.
@@ -178,9 +186,15 @@ CREATE TABLE IF NOT EXISTS opportunity_documents (
   document_name VARCHAR(150) NOT NULL,
   is_mandatory TINYINT(1) NOT NULL DEFAULT 1,
   notes VARCHAR(255) NULL,
+  review_status ENUM('unreviewed', 'pending', 'approved', 'rejected', 'needs_correction')
+    NOT NULL DEFAULT 'unreviewed',
+  evidence_url VARCHAR(500) NULL,
+  reviewed_by BIGINT UNSIGNED NULL,
+  reviewed_at DATETIME NULL,
   created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (opportunity_id, document_name),
-  CONSTRAINT fk_opportunity_documents_opportunity FOREIGN KEY (opportunity_id) REFERENCES opportunities (id) ON DELETE CASCADE
+  CONSTRAINT fk_opportunity_documents_opportunity FOREIGN KEY (opportunity_id) REFERENCES opportunities (id) ON DELETE CASCADE,
+  CONSTRAINT fk_opportunity_documents_reviewer FOREIGN KEY (reviewed_by) REFERENCES users (id) ON DELETE SET NULL
 ) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COLLATE = utf8mb4_unicode_ci;
 
 CREATE TABLE IF NOT EXISTS opportunity_skills (
@@ -188,6 +202,17 @@ CREATE TABLE IF NOT EXISTS opportunity_skills (
   skill VARCHAR(80) NOT NULL,
   PRIMARY KEY (opportunity_id, skill),
   CONSTRAINT fk_opportunity_skills_opportunity FOREIGN KEY (opportunity_id) REFERENCES opportunities (id) ON DELETE CASCADE
+) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COLLATE = utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS opportunity_preferred_skills (
+  opportunity_id BIGINT UNSIGNED NOT NULL,
+  skill VARCHAR(80) NOT NULL,
+  evidence_url VARCHAR(500) NULL,
+  review_status ENUM('unreviewed', 'pending', 'approved', 'rejected', 'needs_correction')
+    NOT NULL DEFAULT 'unreviewed',
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (opportunity_id, skill),
+  CONSTRAINT fk_preferred_skills_opportunity FOREIGN KEY (opportunity_id) REFERENCES opportunities (id) ON DELETE CASCADE
 ) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COLLATE = utf8mb4_unicode_ci;
 
 CREATE TABLE IF NOT EXISTS opportunity_tags (
@@ -260,6 +285,13 @@ CREATE TABLE IF NOT EXISTS student_documents (
   mime_type VARCHAR(120) NOT NULL,
   size_bytes INT UNSIGNED NOT NULL,
   checksum CHAR(64) NULL,
+  status ENUM('uploaded', 'needs_review', 'confirmed', 'needs_update', 'expired', 'rejected')
+    NOT NULL DEFAULT 'uploaded',
+  valid_from DATE NULL,
+  valid_until DATE NULL,
+  confirmed_at DATETIME NULL,
+  extraction_status ENUM('not_requested', 'pending', 'succeeded', 'failed', 'needs_review')
+    NOT NULL DEFAULT 'not_requested',
   created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
   updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
   PRIMARY KEY (id),

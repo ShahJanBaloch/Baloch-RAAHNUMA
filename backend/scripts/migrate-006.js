@@ -22,6 +22,24 @@ async function addColumn(connection, table, column, ddl) {
   console.log(`[migrate006] added ${table}.${column}`);
 }
 
+async function constraintExists(connection, table, name) {
+  const [rows] = await connection.query(
+    `SELECT 1 FROM information_schema.TABLE_CONSTRAINTS
+      WHERE CONSTRAINT_SCHEMA = ? AND TABLE_NAME = ? AND CONSTRAINT_NAME = ? LIMIT 1`,
+    [env.DB_NAME, table, name],
+  );
+  return rows.length > 0;
+}
+
+async function addConstraint(connection, table, name, ddl) {
+  if (await constraintExists(connection, table, name)) {
+    console.log(`[migrate006] ${table}.${name} already exists`);
+    return;
+  }
+  await connection.query(`ALTER TABLE ${table} ADD CONSTRAINT ${name} ${ddl}`);
+  console.log(`[migrate006] added ${table}.${name}`);
+}
+
 async function createTables(connection) {
   await connection.query(`
     CREATE TABLE IF NOT EXISTS opportunity_preferred_skills (
@@ -185,6 +203,19 @@ async function main() {
       'student_documents',
       'extraction_status',
       "extraction_status ENUM('not_requested', 'pending', 'succeeded', 'failed', 'needs_review') NOT NULL DEFAULT 'not_requested'",
+    );
+
+    await addConstraint(
+      connection,
+      'eligibility_rules',
+      'fk_eligibility_reviewer',
+      'FOREIGN KEY (reviewed_by) REFERENCES users (id) ON DELETE SET NULL',
+    );
+    await addConstraint(
+      connection,
+      'opportunity_documents',
+      'fk_opportunity_documents_reviewer',
+      'FOREIGN KEY (reviewed_by) REFERENCES users (id) ON DELETE SET NULL',
     );
 
     await createTables(connection);

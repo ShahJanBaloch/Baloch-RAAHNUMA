@@ -32,6 +32,8 @@ const COMPLETENESS_FIELDS = [
   { key: 'district', label: 'District' },
   { key: 'gender', label: 'Gender' },
   { key: 'skills', label: 'Skills' },
+  { key: 'nationality', label: 'Nationality' },
+  { key: 'graduationStatus', label: 'Graduation status' },
 ];
 
 const CACHE_TTL_MS = 60 * 1000;
@@ -74,6 +76,8 @@ function profileSignature(profile) {
     skills: profile.skills,
     interests: profile.interests,
     dateOfBirth: profile.dateOfBirth,
+    nationality: profile.nationality,
+    graduationStatus: profile.graduationStatus,
     hasCnic: profile.hasCnic,
     domicileDistrict: profile.domicileDistrict,
     domicileProvince: profile.domicileProvince,

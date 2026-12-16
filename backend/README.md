@@ -36,7 +36,7 @@ backend/
   database/
     schema.sql     tables, enums, foreign keys, indexes (Module 3A)
     seed.sql       sources, demo opportunities, applications, reminders, audit logs
-    migrations/    numbered upgrades (001_module3a, 002_module4a, 003_module4d_checklist, 004_module7a_feedback)
+    migrations/    numbered SQL upgrades; scripts/ also contains idempotent upgrades for Modules 5B and 6
   scripts/
     init-db.js     creates the database, applies schema, seeds demo data
   tests/
@@ -114,6 +114,19 @@ one-time migration:
 mysql --host <host> --port <port> --user <user> -p --ssl-mode=VERIFY_CA \
   --ssl-ca=<ca.pem> <database> < database/migrations/001_module3a.sql
 ```
+
+Before deploying the Module 5B/6 student profile and dashboard code to an
+existing database, run the idempotent schema upgrades from `backend/` with the
+target database credentials configured:
+
+```bash
+npm run db:migrate:5b
+npm run db:migrate:006
+```
+
+In particular, the dashboard profile query requires the `nationality` and
+`graduation_status` columns added by migration 006. Do not use `db:init` as a
+production migration; it is intended for initial setup.
 
 Full connection details, deployment steps, troubleshooting and Python settings:
 [`../docs/AIVEN_MYSQL_INTEGRATION.md`](../docs/AIVEN_MYSQL_INTEGRATION.md) and

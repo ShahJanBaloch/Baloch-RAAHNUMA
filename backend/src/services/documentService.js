@@ -3,16 +3,17 @@
 // opportunities. Files live outside the web root and are only streamed after
 // the calling student's ownership is checked.
 const crypto = require('crypto');
-const fs = require('fs');
 const path = require('path');
 const { pool, withTransaction } = require('../config/db');
 const env = require('../config/env');
 const ApiError = require('../utils/ApiError');
 const { mapStudentDocument } = require('../utils/mappers');
+const { createPrivateDocumentStorage } = require('./privateDocumentStorage');
 
 const STORAGE_ROOT = env.DOCUMENT_STORAGE_DIR
   ? path.resolve(env.DOCUMENT_STORAGE_DIR)
   : path.resolve(__dirname, '../../storage/documents');
+const storage = createPrivateDocumentStorage({ storageRoot: STORAGE_ROOT });
 
 const ALLOWED_MIME = new Set([
   'application/pdf',
@@ -27,20 +28,7 @@ const EXTENSIONS = {
   'image/webp': '.webp',
 };
 
-function ensureRoot() {
-  fs.mkdirSync(STORAGE_ROOT, { recursive: true });
-}
-
 const normalizeType = value => String(value || '').trim();
-
-function absolutePath(storageKey) {
-  // Defend against path traversal even though storage keys are generated here.
-  const resolved = path.resolve(STORAGE_ROOT, storageKey);
-  if (!resolved.startsWith(STORAGE_ROOT + path.sep)) {
-    throw ApiError.forbidden('Invalid document reference.', 'INVALID_STORAGE_KEY');
-  }
-  return resolved;
-}
 
 async function list(studentId) {
   const [rows] = await pool.query(
@@ -53,7 +41,7 @@ async function list(studentId) {
 async function removeFileQuietly(storageKey) {
   if (!storageKey) return;
   try {
-    await fs.promises.unlink(absolutePath(storageKey));
+    await storage.remove(storageKey);
   } catch (error) {
     if (error.code !== 'ENOENT') console.error('[documents] could not remove file:', error.code || error.message);
   }
@@ -74,12 +62,9 @@ async function save(studentId, { documentType, originalName, mimeType, buffer })
     );
   }
 
-  ensureRoot();
   const extension = EXTENSIONS[mimeType] || path.extname(originalName || '') || '';
-  const storageKey = `${studentId}/${crypto.randomUUID()}${extension}`;
-  const target = absolutePath(storageKey);
-  await fs.promises.mkdir(path.dirname(target), { recursive: true });
-  await fs.promises.writeFile(target, buffer);
+  const requestedStorageKey = `${studentId}/${crypto.randomUUID()}${extension}`;
+  const storageKey = await storage.write(requestedStorageKey, buffer, mimeType);
 
   const checksum = crypto.createHash('sha256').update(buffer).digest('hex');
   const safeName = String(originalName || `document${extension}`).slice(0, 255);
@@ -125,12 +110,12 @@ async function getOwnedRow(studentId, documentId) {
 
 async function getFile(studentId, documentId) {
   const row = await getOwnedRow(studentId, documentId);
-  const filePath = absolutePath(row.storage_key);
-  if (!fs.existsSync(filePath)) throw ApiError.notFound('The stored file is missing.', 'DOCUMENT_FILE_MISSING');
+  const storedFile = await storage.open(row.storage_key);
+  if (!storedFile) throw ApiError.notFound('The stored file is missing.', 'DOCUMENT_FILE_MISSING');
   return {
-    path: filePath,
+    stream: storedFile.stream,
     fileName: row.file_name,
-    mimeType: row.mime_type,
+    mimeType: storedFile.contentType || row.mime_type,
     size: Number(row.size_bytes),
   };
 }

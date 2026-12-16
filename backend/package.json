@@ -14,6 +14,7 @@
     "db:verify": "node scripts/verify-cloud-db.js",
     "db:research": "node scripts/import-research.js",
     "db:research:dry": "node scripts/import-research.js --dry-run",
+    "test:documents": "node --test tests/documentStorage.test.js",
     "test:api": "node tests/api.smoke.mjs",
     "test:e2e": "node tests/module5a.e2e.mjs"
   },
@@ -28,6 +29,7 @@
   ],
   "license": "ISC",
   "dependencies": {
+    "@vercel/blob": "2.4.0",
     "bcrypt": "^6.0.0",
     "cors": "^2.8.5",
     "dotenv": "^16.4.7",

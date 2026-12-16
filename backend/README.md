@@ -349,7 +349,14 @@ See `../docs/API_DOCUMENTATION.md` §8 for the full integration contract and
 - `NODE_ENV=production`, HTTPS terminated in front of the API
 - Replace `.env` values; never reuse demo passwords
 - Use a dedicated MySQL user with minimal privileges
+- Connect the Vercel backend project to a **private** Blob store for student documents; Vercel supplies the OIDC credentials and store ID
 - Rotate `JWT_SECRET`; monitor 401 rates
 - Set `CORS_ORIGIN` to the real frontend domain(s)
 - Schedule database backups; run schema changes as reviewed migrations
 - Remove or disable the seeded demo accounts
+
+Document uploads use local filesystem storage during local development. On
+Vercel they use private Blob storage; do not connect a public store for student
+documents. If no store is connected, uploads return
+`503 DOCUMENT_STORAGE_UNAVAILABLE` rather than attempting to write to the
+deployment filesystem.

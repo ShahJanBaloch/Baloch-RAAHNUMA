@@ -1,5 +1,5 @@
 // src/controllers/documentController.js
-const fs = require('fs');
+const { pipeline } = require('node:stream/promises');
 const documentService = require('../services/documentService');
 const ApiError = require('../utils/ApiError');
 
@@ -28,7 +28,7 @@ async function download(req, res) {
     'Content-Disposition': `attachment; filename="${safeHeaderName(file.fileName)}"`,
     'Cache-Control': 'private, no-store',
   });
-  fs.createReadStream(file.path).pipe(res);
+  await pipeline(file.stream, res);
 }
 
 async function remove(req, res) {

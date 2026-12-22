@@ -1,8 +1,8 @@
 # Raah-E-Youth Portal
 
-Opportunity discovery platform for Balochistan youth: verified scholarships,
-government jobs, internships and training, with eligibility checking, application
-checklists, skill-gap guidance and admin verification tools.
+Opportunity discovery platform for Balochistan youth, with scholarship, job,
+internship and training listings, eligibility checking, application checklists,
+skill-gap guidance and progress tracking.
 
 ## Stack
 

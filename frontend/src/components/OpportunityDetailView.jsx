@@ -17,7 +17,6 @@ export default function OpportunityDetailView({ opportunity, backTo, backLabel =
     education,
     minExperienceYears = 0,
     sourceUrl,
-    sourceVerified,
     tags = [],
     eligibilityNotes,
   } = opportunity;
@@ -30,7 +29,6 @@ export default function OpportunityDetailView({ opportunity, backTo, backLabel =
 
       <div className="mt-6 flex flex-wrap items-center gap-2">
         <StatusBadge tone={category}>{category}</StatusBadge>
-        {sourceVerified ? <StatusBadge tone="Verified">Verified source</StatusBadge> : <StatusBadge tone="Unverified">Source pending</StatusBadge>}
         {opportunity.featured && <StatusBadge tone="Featured">Featured</StatusBadge>}
       </div>
 
@@ -99,7 +97,7 @@ export default function OpportunityDetailView({ opportunity, backTo, backLabel =
             rel="noreferrer"
             className="inline-flex items-center gap-2 rounded-lg border border-slate-300 px-5 py-3 font-semibold text-slate-700 hover:border-secondary hover:text-secondary"
           >
-            Official portal <FaExternalLinkAlt size={12} aria-hidden="true" />
+            Visit source website <FaExternalLinkAlt size={12} aria-hidden="true" />
           </a>
         )}
       </div>
@@ -107,8 +105,8 @@ export default function OpportunityDetailView({ opportunity, backTo, backLabel =
       {extra}
 
       <p className="mt-6 text-xs text-slate-500">
-        Raah-E-Youth Portal links to official portals for verification. Always confirm the live opening, eligibility and deadline on the
-        source website before applying.
+        External links are provided for convenience. Raah-E-Youth Portal is independent of providers and does not verify their
+        current content or submit applications.
       </p>
     </article>
   );

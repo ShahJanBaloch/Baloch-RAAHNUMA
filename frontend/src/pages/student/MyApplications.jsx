@@ -1,5 +1,5 @@
 // src/pages/student/MyApplications.jsx
-// Students record their own progress after applying on the official website.
+// Students record their own progress after applying with a provider.
 import React, { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { FaClipboardCheck, FaExternalLinkAlt, FaUserEdit } from 'react-icons/fa';
@@ -66,8 +66,8 @@ export default function MyApplications() {
       <header>
         <h1 className="text-3xl font-bold text-primary">My Application Progress</h1>
         <p className="mt-2 max-w-3xl text-slate-600">
-          Raah-E-Youth Portal helps you discover opportunities and prepare documents. Applications are submitted on the
-          official website of each provider, so the statuses below are recorded by you as things move forward.
+          Raah-E-Youth Portal helps you discover opportunities and prepare documents. The statuses below are your own
+          progress records; this portal does not submit applications to providers.
         </p>
       </header>
 
@@ -85,7 +85,7 @@ export default function MyApplications() {
         <EmptyState
           icon={<FaClipboardCheck />}
           title="No application progress tracked yet"
-          description="Tracking starts when you begin preparing documents for an opportunity or record that you applied on an official website. Raah-E-Youth Portal never submits applications for you."
+          description="Tracking starts when you prepare documents for an opportunity or record your own progress. Raah-E-Youth Portal does not submit applications for you."
           action={
             <Link to="/student/explore" className="rounded-lg bg-primary px-4 py-2 font-semibold text-white">
               Explore opportunities
@@ -210,7 +210,7 @@ export default function MyApplications() {
                           rel="noopener noreferrer nofollow"
                           className="inline-flex items-center gap-2 rounded-lg border border-slate-300 px-4 py-2.5 text-sm font-semibold text-slate-700 hover:border-secondary hover:text-secondary"
                         >
-                          Official website <FaExternalLinkAlt aria-hidden="true" className="text-xs" />
+                          Provider website <FaExternalLinkAlt aria-hidden="true" className="text-xs" />
                         </a>
                       )}
                     </div>
@@ -222,7 +222,7 @@ export default function MyApplications() {
 
           <p className="rounded-xl border border-slate-200 bg-white p-5 text-sm text-slate-600 shadow-sm">
             Raah-E-Youth Portal is a discovery and tracking tool. It does not submit applications, upload documents to
-            providers, or receive official results. Always apply through the provider&apos;s official website.
+            providers, or receive results from them. Confirm application requirements directly with each provider.
           </p>
         </>
       )}

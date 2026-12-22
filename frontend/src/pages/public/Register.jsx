@@ -147,7 +147,8 @@ export default function Register() {
         <label className="flex items-start gap-3 text-sm text-slate-700">
           <input type="checkbox" {...register('terms')} className="mt-0.5 h-4 w-4 accent-teal-700" />
           <span>
-            I agree to the terms and understand that listings link to official portals and must be verified at the source.
+            I agree to the terms and understand that external links are provided for convenience. Raah-E-Youth Portal is
+            independent of listed providers; I will confirm opportunity details with them.
           </span>
         </label>
         {errors.terms && <p className="text-sm text-rose-600">{errors.terms.message}</p>}

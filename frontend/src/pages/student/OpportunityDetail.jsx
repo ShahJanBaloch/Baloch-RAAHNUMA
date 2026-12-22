@@ -1,7 +1,7 @@
 // src/pages/student/OpportunityDetail.jsx
 // Full opportunity detail for students. Raah-E-Youth Portal never submits
-// applications: students prepare documents here and apply on the provider's
-// official website, then record their own progress.
+// applications: students prepare documents here, apply with the provider, then
+// record their own progress.
 import React, { useCallback, useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import {
@@ -16,7 +16,6 @@ import {
   FaFileAlt,
   FaInfoCircle,
   FaClipboardCheck,
-  FaShieldAlt,
   FaTimesCircle,
 } from 'react-icons/fa';
 import {
@@ -38,16 +37,8 @@ const ELIGIBILITY_LABELS = {
   NEEDS_MORE_INFORMATION: 'Eligibility Unknown',
 };
 
-const VERIFICATION_LABELS = {
-  verified: 'Verified',
-  unverified: 'Unverified',
-  pending_review: 'Pending review',
-  rejected: 'Rejected',
-  expired: 'Expired',
-};
-
 const CONFIRM_LEAVING =
-  'You are leaving Raah-E-Youth Portal and will apply on the official website. Raah-E-Youth Portal does not submit it on your behalf.';
+  'You are leaving Raah-E-Youth Portal to continue with the provider. This portal does not submit applications.';
 
 function MetaItem({ icon, label, value }) {
   return (
@@ -149,7 +140,6 @@ export default function StudentOpportunity() {
   const eligibilityStatus = eligibility?.status;
   const days = daysUntil(item.deadline);
   const expired = item.isExpired || (days !== null && days < 0);
-  const verificationLabel = VERIFICATION_LABELS[item.verificationStatus] || 'Unverified';
   const rule = item.eligibility || {};
 
   return (
@@ -161,7 +151,6 @@ export default function StudentOpportunity() {
       <header>
         <div className="flex flex-wrap items-center gap-2">
           <StatusBadge tone={item.category}>{item.category}</StatusBadge>
-          <StatusBadge>{verificationLabel}</StatusBadge>
           {item.eligibilityLabel?.label && <StatusBadge>{item.eligibilityLabel.label}</StatusBadge>}
           {expired && (
             <span className="inline-flex items-center gap-1 rounded-full bg-rose-50 px-2.5 py-0.5 text-xs font-semibold text-rose-700 ring-1 ring-inset ring-rose-200">
@@ -202,7 +191,7 @@ export default function StudentOpportunity() {
 
       {expired && (
         <p role="alert" className="rounded-lg border border-rose-200 bg-rose-50 p-3 text-sm text-rose-800">
-          This opportunity has passed its published deadline. Confirm on the official website whether a new intake is open
+          This opportunity has passed its published deadline. Confirm with the provider whether a new intake is open
           before preparing documents.
         </p>
       )}
@@ -363,8 +352,8 @@ export default function StudentOpportunity() {
         <p className="mt-3 flex items-start gap-2 rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900">
           <FaInfoCircle className="mt-0.5 shrink-0" aria-hidden="true" />
           <span>
-            <strong>Raah-E-Youth Portal does not submit applications on your behalf.</strong> We help you discover the
-            opportunity and prepare your documents. You apply directly on the provider&apos;s official website.
+            <strong>Raah-E-Youth Portal does not submit applications or send documents to providers.</strong> We help you
+            discover opportunities and prepare materials; application steps are completed with the provider.
           </span>
         </p>
 
@@ -377,7 +366,7 @@ export default function StudentOpportunity() {
 
         <dl className="mt-4 grid gap-3 text-sm sm:grid-cols-2">
           <div>
-            <dt className="text-xs font-semibold uppercase tracking-wide text-slate-400">Official source</dt>
+            <dt className="text-xs font-semibold uppercase tracking-wide text-slate-400">External source</dt>
             <dd className="mt-0.5">
               {item.sourceUrl ? (
                 <a
@@ -389,7 +378,7 @@ export default function StudentOpportunity() {
                   {item.sourceUrl} <FaExternalLinkAlt size={10} aria-hidden="true" />
                 </a>
               ) : (
-                <span className="text-slate-500">Official source link not published.</span>
+                <span className="text-slate-500">No source link is available.</span>
               )}
             </dd>
           </div>
@@ -406,22 +395,11 @@ export default function StudentOpportunity() {
                   {item.applicationUrl} <FaExternalLinkAlt size={10} aria-hidden="true" />
                 </a>
               ) : (
-                <span className="text-slate-500">Official application link not published.</span>
+                <span className="text-slate-500">No application link is available.</span>
               )}
             </dd>
           </div>
         </dl>
-
-        <div className="mt-4 rounded-lg bg-slate-50 p-3 text-xs text-slate-600">
-          <p className="inline-flex items-center gap-1 font-semibold text-slate-700">
-            <FaShieldAlt aria-hidden="true" /> Source verification
-          </p>
-          <p className="mt-1">
-            Status: {verificationLabel}
-            {item.sourceCheckedOn ? ` · Checked ${formatDate(item.sourceCheckedOn)}` : ''}
-            {item.lastVerifiedAt ? ` · Last verified ${formatDate(item.lastVerifiedAt)}` : ''}
-          </p>
-        </div>
 
         {progress && (
           <div className="mt-4 flex flex-wrap items-center gap-2 rounded-lg border border-slate-200 p-3 text-sm">
@@ -454,15 +432,15 @@ export default function StudentOpportunity() {
             onClick={handleApply}
             className="inline-flex items-center gap-2 rounded-lg bg-secondary px-5 py-3 font-semibold text-white hover:bg-primary"
           >
-            Apply on Official Website <FaExternalLinkAlt size={12} aria-hidden="true" />
+            Continue to provider website <FaExternalLinkAlt size={12} aria-hidden="true" />
           </a>
         ) : (
           <span
             aria-disabled="true"
-            title="The official application link has not been published."
+            title="No application link has been published."
             className="inline-flex cursor-not-allowed items-center gap-2 rounded-lg bg-slate-200 px-5 py-3 font-semibold text-slate-500"
           >
-            Apply on Official Website
+            Continue to provider website
           </span>
         )}
 
@@ -485,13 +463,12 @@ export default function StudentOpportunity() {
 
       {!item.applicationUrl && (
         <p className="text-xs text-slate-500">
-          The official application link is not published yet. Follow the application procedure above or check the
-          official source website.
+          No application link is available yet. Follow the application procedure above or contact the provider.
         </p>
       )}
 
       <p className="text-xs text-slate-500">
-        Always confirm the live opening, eligibility and deadline on the official provider website before applying.
+        External links are provided for convenience. Raah-E-Youth Portal is independent of providers; confirm current details directly with them.
       </p>
     </article>
   );

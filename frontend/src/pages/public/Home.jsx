@@ -74,8 +74,8 @@ const GUIDES = [
   },
   {
     icon: <FaCompass />,
-    title: 'Source verification',
-    desc: 'Open the official portal and confirm the live opening before you apply.',
+    title: 'External sources',
+    desc: 'Use provider links to check current opportunity details for yourself.',
     to: '/sources',
   },
 ];
@@ -140,8 +140,8 @@ export default function Home() {
               Guiding Balochistan&rsquo;s <span className="text-sand">next generation</span>
             </h1>
             <p className="mt-5 max-w-xl text-base leading-relaxed text-slate-100 sm:text-lg">
-              Discover verified scholarships, internships, government jobs, fellowships, training and competitions — check
-              your eligibility, prepare documents, and apply directly on the official website.
+              Discover scholarships, internships, government jobs, fellowships, training and competitions — check your
+              eligibility, prepare documents, and track your own application progress.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link
@@ -156,11 +156,11 @@ export default function Home() {
                 rel="noreferrer"
                 className="inline-flex items-center gap-2 rounded-xl border border-white/35 bg-white/5 px-6 py-3 font-semibold text-white backdrop-blur transition hover:bg-white/15"
               >
-                Visit NJP official website <FaExternalLinkAlt size={12} aria-hidden="true" />
+                Visit NJP website <FaExternalLinkAlt size={12} aria-hidden="true" />
               </a>
             </div>
             <p className="mt-6 text-xs font-medium text-slate-200">
-              {opportunities.length} curated listings · {sources.length} verified portals · source links checked
+              {opportunities.length} opportunity listings · {sources.length} external websites
             </p>
           </div>
         </div>
@@ -325,7 +325,7 @@ export default function Home() {
           <p className="text-sm font-semibold uppercase tracking-wide text-sand">Guidance &amp; resources</p>
           <h2 className="mt-1 max-w-xl text-2xl font-bold sm:text-3xl">Know where you stand before you apply</h2>
           <p className="mt-2 max-w-2xl text-sm text-slate-200">
-            Short guided tools help you check eligibility, prepare documents and verify every opening at its official source.
+            Short guided tools help you check eligibility, prepare documents and track your own progress.
           </p>
           <div className="mt-7 grid gap-3 sm:grid-cols-3">
             {GUIDES.map(guide => (
@@ -348,15 +348,15 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Verified portals */}
+      {/* External sources */}
       <section className="rounded-3xl border border-sand/80 bg-white p-6 shadow-sm sm:p-8">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
-            <p className="text-sm font-semibold uppercase tracking-wide text-copper">Verify before you apply</p>
-            <h2 className="mt-1 text-2xl font-bold text-primary sm:text-3xl">Official portals for details</h2>
-            <p className="mt-1 text-sm text-slate-600">Visit the official source to confirm eligibility, deadlines and application steps. Raah-E-Youth Portal does not submit applications on your behalf.</p>
+            <p className="text-sm font-semibold uppercase tracking-wide text-copper">External websites</p>
+            <h2 className="mt-1 text-2xl font-bold text-primary sm:text-3xl">Provider websites</h2>
+            <p className="mt-1 text-sm text-slate-600">Links are provided for convenience. We are independent of these organizations and do not verify their current content or accept applications for them.</p>
           </div>
-          <Link to="/sources" className="text-sm font-semibold text-secondary hover:underline">All verified portals →</Link>
+          <Link to="/sources" className="text-sm font-semibold text-secondary hover:underline">View external sources →</Link>
         </div>
         <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {featuredPortals.map(portal => (
@@ -372,9 +372,7 @@ export default function Home() {
                 <FaExternalLinkAlt className="mt-1 shrink-0 text-xs text-slate-400" aria-hidden="true" />
               </div>
               <p className="mt-1 text-xs text-slate-500">{portal.operator} · {portal.region}</p>
-              <p className="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-turquoise">
-                <FaCheckCircle aria-hidden="true" /> Verified link
-              </p>
+              <p className="mt-2 text-xs font-semibold text-slate-500">External website</p>
             </a>
           ))}
         </div>
@@ -422,9 +420,9 @@ export default function Home() {
         <h2 className="text-center text-2xl font-bold text-primary sm:text-3xl">How Raah-E-Youth Portal works</h2>
         <div className="mt-6 grid gap-5 md:grid-cols-3">
           {[
-            { step: '01', title: 'Discover', desc: 'Search verified opportunities by category, deadline and skills.' },
+            { step: '01', title: 'Discover', desc: 'Search opportunities by category, deadline and skills.' },
             { step: '02', title: 'Check eligibility', desc: 'Answer a short form and see instantly whether you qualify.' },
-            { step: '03', title: 'Apply & track', desc: 'Apply directly on the official website, then come back to track your progress.' },
+            { step: '03', title: 'Prepare & track', desc: 'Prepare your materials, apply with the provider, then record your own progress here.' },
           ].map(item => (
             <div key={item.step} className="rounded-2xl border border-slate-200 p-5 transition hover:border-sand hover:shadow-sm">
               <span className="flex h-10 w-10 items-center justify-center rounded-full bg-sand text-sm font-bold text-copper">

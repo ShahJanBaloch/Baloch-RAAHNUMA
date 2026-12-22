@@ -230,7 +230,7 @@ export default function EligibilityChecker() {
                 rel="noreferrer"
                 className="inline-flex items-center gap-1 text-sm font-semibold text-secondary hover:underline"
               >
-                Official source <FaExternalLinkAlt size={11} aria-hidden="true" />
+                External source <FaExternalLinkAlt size={11} aria-hidden="true" />
               </a>
             )}
           </div>

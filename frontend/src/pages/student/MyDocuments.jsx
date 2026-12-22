@@ -1,7 +1,7 @@
 // src/pages/student/MyDocuments.jsx
 // Document Preparation Center: a private vault of reusable documents. Files are
-// never shared with providers — students upload them here to prepare, then send
-// them through the provider's official channel themselves.
+// never shared with providers — students upload them here to prepare, then
+// manage any submission directly with the provider.
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
@@ -153,7 +153,7 @@ export default function MyDocuments() {
         <FaLock className="mt-0.5 shrink-0 text-secondary" aria-hidden="true" />
         <span>
           Your documents are private and only visible to you. Raah-E-Youth Portal stores them so you can prepare, but never
-          sends them to providers. You submit documents yourself through the official application channel.
+          sends them to providers. Manage any document submission directly with the provider.
         </span>
       </p>
 

@@ -25,8 +25,8 @@ export default function PublicLayout() {
               <span className="max-w-48 text-lg font-bold leading-tight text-primary">Raah-E-Youth Portal</span>
             </div>
             <p className="mt-3 text-sm text-slate-300">
-              Raah-E-Youth Portal is a Balochistan youth opportunity and guidance platform. Verified scholarships, internships,
-              jobs, fellowships, training and competitions in one place.
+              Raah-E-Youth Portal is an independent Balochistan youth opportunity and guidance platform for scholarships,
+              internships, jobs, fellowships, training and competitions.
             </p>
           </div>
           <div>
@@ -39,7 +39,7 @@ export default function PublicLayout() {
             </ul>
           </div>
           <div>
-            <h2 className="text-sm font-semibold uppercase tracking-wider text-white">Verified portals</h2>
+            <h2 className="text-sm font-semibold uppercase tracking-wider text-white">External websites</h2>
             <ul className="mt-3 space-y-2 text-sm">
               <li><a href="https://www.njp.gov.pk/" target="_blank" rel="noreferrer" className="hover:text-accent">National Job Portal ↗</a></li>
               <li><a href="https://scholarship.hec.gov.pk/" target="_blank" rel="noreferrer" className="hover:text-accent">HEC Scholarships ↗</a></li>
@@ -52,13 +52,13 @@ export default function PublicLayout() {
             <ul className="mt-3 space-y-2 text-sm">
               <li><Link to="/login" className="hover:text-accent">Log in</Link></li>
               <li><Link to="/register" className="hover:text-accent">Create account</Link></li>
-              <li><Link to="/sources" className="hover:text-accent">Source verification</Link></li>
+              <li><Link to="/sources" className="hover:text-accent">External sources</Link></li>
               <li><Link to="/about" className="hover:text-accent">About Raah-E-Youth Portal</Link></li>
             </ul>
           </div>
         </div>
         <div className="border-t border-white/10 py-4 text-center text-xs text-slate-400">
-          © {new Date().getFullYear()} Raah-E-Youth Portal. Listings link to official portals — always verify the live opening on the source site.
+          © {new Date().getFullYear()} Raah-E-Youth Portal. We are independent of listed providers; external links are provided for convenience.
         </div>
       </footer>
     </div>

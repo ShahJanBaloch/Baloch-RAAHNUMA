@@ -159,14 +159,14 @@ try {
   /* Route coverage                                                   */
   /* ---------------------------------------------------------------- */
   const routes = [
-    ['/', 'Turning talent into'],
+    ['/', 'Guiding Balochistan’s'],
     ['/about', 'Our mission'],
-    ['/sources', 'Verified opportunity portals'],
+    ['/sources', 'Provider websites'],
     ['/opportunities', 'Explore opportunities'],
     ['/opportunity/1', 'Federal Government Job Openings'],
     ['/login', 'Welcome back'],
-    ['/register', 'Create your account'],
-    ['/student', 'Welcome back', 'student'],
+    ['/register', 'Create your Raah-E-Youth Portal account'],
+    ['/student', 'Your opportunity hub', 'student'],
     ['/student/profile', 'My profile', 'student'],
     ['/student/explore', 'Explore opportunities', 'student'],
     ['/student/saved', 'Saved opportunities', 'student'],
@@ -197,6 +197,21 @@ try {
     }
   }
 
+  await navigate('/sources', 'Provider websites');
+  const sourcePage = await evaluate('document.body.innerText');
+  check(
+    sourcePage.includes('independent of these organizations') &&
+      sourcePage.includes('does not guarantee') &&
+      !/verified opportunity portals|verified source/i.test(sourcePage),
+    'sources page clarifies independence and avoids verification claims',
+  );
+  await navigate('/opportunity/1', 'Federal Government Job Openings');
+  const publicOpportunity = await evaluate('document.body.innerText');
+  check(
+    publicOpportunity.includes('Prepare application') && !publicOpportunity.includes('Apply now'),
+    'public opportunity action prepares an application without claiming submission',
+  );
+
   /* ---------------------------------------------------------------- */
   /* Public search + category filter                                  */
   /* ---------------------------------------------------------------- */
@@ -221,7 +236,7 @@ try {
   /* ---------------------------------------------------------------- */
   /* Register validation                                              */
   /* ---------------------------------------------------------------- */
-  await navigate('/register', 'Create your account');
+  await navigate('/register', 'Create your Raah-E-Youth Portal account');
   await submitForm();
   const registerError = await waitForText('Enter your full name', 3000);
   check(registerError, 'registration form shows validation errors');
@@ -235,7 +250,7 @@ try {
   await delay(150);
   await submitForm();
   const loggedIn = await waitFor("location.pathname === '/student'", 6000);
-  const welcome = loggedIn && (await waitForText('Welcome back', 4000));
+  const welcome = loggedIn && (await waitForText('Your opportunity hub', 4000));
   check(welcome, 'student login redirects to the dashboard');
   const studentRole = await evaluate("JSON.parse(localStorage.getItem('user') || '{}').role");
   check(studentRole === 'student', 'session stores the student role');
@@ -315,7 +330,7 @@ try {
   /* Mobile navigation                                                */
   /* ---------------------------------------------------------------- */
   await send('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 2, mobile: true });
-  await navigate('/student', 'Welcome back', 'student');
+  await navigate('/student', 'Your opportunity hub', 'student');
   const hamburger = await evaluate(
     "(() => { const el = document.querySelector('[aria-label=\"Open navigation\"]'); if (!el) return 'missing'; el.click(); return 'clicked'; })()",
   );

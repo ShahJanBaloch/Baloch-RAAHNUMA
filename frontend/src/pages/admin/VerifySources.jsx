@@ -98,7 +98,7 @@ export default function VerifySources() {
         <p className="text-sm font-semibold uppercase tracking-wide text-secondary">Trust & safety</p>
         <h1 className="mt-1 text-3xl font-bold text-primary">Verify sources</h1>
         <p className="mt-2 max-w-2xl text-slate-600">
-          Open each official portal and confirm it still lists the opening. Verified portals and listings show a badge to students.
+          Review each source and record whether a listing appears supported by the information available. This internal review does not imply affiliation with a provider or guarantee that an opportunity is currently open.
         </p>
       </header>
 

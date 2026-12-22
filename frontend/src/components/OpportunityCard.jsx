@@ -1,7 +1,7 @@
 // src/components/OpportunityCard.jsx
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { FaBookmark, FaRegBookmark, FaMapMarkerAlt, FaCheckCircle } from 'react-icons/fa';
+import { FaBookmark, FaRegBookmark, FaMapMarkerAlt } from 'react-icons/fa';
 import { deadlineLabel } from '../utils/format';
 
 const CATEGORY_TONES = {
@@ -14,7 +14,7 @@ const CATEGORY_TONES = {
 };
 
 export default function OpportunityCard({ opportunity, detailBase = '/opportunity', onSave, saved = false }) {
-  const { id, title, organization, category, description, deadline, location, sourceVerified, requiredSkills = [] } = opportunity;
+  const { id, title, organization, category, description, deadline, location, requiredSkills = [] } = opportunity;
 
   return (
     <article className="flex h-full flex-col rounded-xl border border-slate-200 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:border-teal-200 hover:shadow-md">
@@ -23,11 +23,6 @@ export default function OpportunityCard({ opportunity, detailBase = '/opportunit
           {category}
         </span>
         <div className="flex items-center gap-2">
-          {sourceVerified && (
-            <span className="inline-flex items-center gap-1 text-xs font-medium text-teal-700" title="Source verified">
-              <FaCheckCircle aria-hidden="true" /> Verified
-            </span>
-          )}
           {onSave && (
             <button
               type="button"

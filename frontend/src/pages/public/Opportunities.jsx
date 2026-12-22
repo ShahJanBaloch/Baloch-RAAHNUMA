@@ -100,7 +100,7 @@ export default function Opportunities() {
         <p className="text-sm font-semibold uppercase tracking-wide text-secondary">Find your next step</p>
         <h1 className="mt-1 text-3xl font-bold text-primary">Explore opportunities</h1>
         <p className="mt-2 max-w-2xl text-slate-600">
-          Search current scholarships, internships, jobs, fellowships, training and competitions. Open the official source to verify.
+          Browse scholarships, internships, jobs, fellowships, training and competitions. Listings may include links to third-party websites; confirm current details with each provider.
         </p>
       </header>
 
@@ -213,13 +213,13 @@ export default function Opportunities() {
       )}
 
       <aside className="rounded-xl border border-teal-200 bg-teal-50 p-5 text-sm text-teal-900">
-        <p className="font-semibold">Looking for a government job right now?</p>
+        <p className="font-semibold">Looking for a government job?</p>
         <p className="mt-1">
-          The National Job Portal (NJP) publishes live federal vacancies. Create a profile and apply directly at{' '}
+          Check the National Job Portal (NJP) for federal vacancies and application information. This is an external website; confirm its current listings and requirements directly with the provider at{' '}
           <a href="https://www.njp.gov.pk/" target="_blank" rel="noreferrer" className="font-semibold underline">
             njp.gov.pk
           </a>
-          .
+          . Raah-E-Youth Portal is not affiliated with NJP.
         </p>
       </aside>
     </section>

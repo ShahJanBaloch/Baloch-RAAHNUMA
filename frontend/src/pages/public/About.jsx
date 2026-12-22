@@ -26,7 +26,7 @@ export default function About() {
           <p className="text-sm font-semibold uppercase tracking-wide text-secondary">About</p>
           <h1 className="mt-1 text-3xl font-bold text-primary sm:text-4xl">Raah-E-Youth Portal</h1>
           <p className="mt-3 text-lg text-slate-600">
-            A Balochistan youth opportunity and guidance platform — a single place to discover, evaluate and track verified
+            A Balochistan youth opportunity and guidance platform — a single place to discover, evaluate and track
             opportunities for students, graduates and job seekers.
           </p>
         </div>
@@ -36,11 +36,12 @@ export default function About() {
         <h2 className="text-xl font-bold text-primary">Our mission</h2>
         <p className="mt-2 text-slate-700">
           Turn talent into opportunity. We connect young people in Balochistan with scholarships, internships, government jobs,
-          fellowships, training programmes and competitions — then help them check eligibility and manage every application.
+          fellowships, training programmes and competitions — then help them check eligibility, prepare and track their own
+          applications.
         </p>
         <ul className="mt-4 space-y-3 text-slate-700">
           {[
-            'Curated listings with a link to the official source for verification.',
+            'Opportunity listings may include links to external provider websites.',
             'A rule-based eligibility checker based on education, experience and required skills.',
             'Application checklists, deadline reminders and progress tracking.',
             'Skill-gap analysis that shows what to build next.',
@@ -54,11 +55,11 @@ export default function About() {
       </section>
 
       <section className="rounded-2xl border border-slate-200 bg-white p-6">
-        <h2 className="text-xl font-bold text-primary">How verification works</h2>
+        <h2 className="text-xl font-bold text-primary">About external sources</h2>
         <p className="mt-2 text-slate-700">
-          Every listing stores the official portal it came from. Admins can mark a source verified from the admin console, and
-          each opportunity page links directly to that portal. Listings are curated samples — always confirm the live opening,
-          eligibility and deadline on the source website before applying.
+          Raah-E-Youth Portal is independent of the organizations listed below. Links are provided for convenience and do not
+          imply endorsement, partnership or verification of current content. We do not submit applications to providers. Check
+          each provider&apos;s website for current opportunities, eligibility and deadlines.
         </p>
         <div className="mt-4 grid gap-3 sm:grid-cols-2">
           {PORTALS.map(([name, url]) => (
@@ -74,7 +75,7 @@ export default function About() {
           ))}
         </div>
         <Link to="/sources" className="mt-4 inline-block font-semibold text-secondary hover:underline">
-          See all verified portals →
+          Browse external sources →
         </Link>
       </section>
 

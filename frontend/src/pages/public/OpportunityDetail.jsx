@@ -1,7 +1,7 @@
 // src/pages/public/OpportunityDetail.jsx
 import React, { useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
-import { FaBookmark, FaRegBookmark, FaCheckCircle } from 'react-icons/fa';
+import { FaBookmark, FaRegBookmark } from 'react-icons/fa';
 import { opportunityService, studentService } from '../../services/api';
 import { useAuth } from '../../context/AuthContext';
 import OpportunityDetailView from '../../components/OpportunityDetailView';
@@ -13,10 +13,7 @@ export default function OpportunityDetail() {
   const { user } = useAuth();
   const [item, setItem] = useState(null);
   const [saved, setSaved] = useState(false);
-  const [applied, setApplied] = useState(false);
-  const [message, setMessage] = useState('');
   const [error, setError] = useState('');
-  const [busy, setBusy] = useState(false);
 
   useEffect(() => {
     let active = true;
@@ -27,10 +24,9 @@ export default function OpportunityDetail() {
         if (!active) return;
         setItem(result);
         if (user?.role === 'student') {
-          Promise.all([studentService.getSaved(), studentService.getApplications()]).then(([savedIds, applications]) => {
+          studentService.getSaved().then(savedIds => {
             if (!active) return;
             setSaved(savedIds.map(Number).includes(Number(id)));
-            setApplied(applications.some(application => String(application.opportunityId) === String(id)));
           });
         }
       })
@@ -39,27 +35,6 @@ export default function OpportunityDetail() {
       active = false;
     };
   }, [id, user]);
-
-  const handleApply = async () => {
-    if (!user) {
-      navigate('/login', { state: { from: `/opportunity/${id}` } });
-      return;
-    }
-    setBusy(true);
-    try {
-      const application = await studentService.apply(id);
-      setApplied(true);
-      setMessage(
-        application.alreadyApplied
-          ? 'You have already applied to this opportunity.'
-          : 'Application created. Open My Applications to track it and complete your checklist.',
-      );
-    } catch (err) {
-      setMessage(err.message);
-    } finally {
-      setBusy(false);
-    }
-  };
 
   const handleSave = async () => {
     if (!user) {
@@ -85,14 +60,12 @@ export default function OpportunityDetail() {
     <>
       {user?.role === 'student' && (
         <>
-          <button
-            type="button"
-            onClick={handleApply}
-            disabled={busy || applied}
-            className="rounded-lg bg-primary px-5 py-3 font-semibold text-white disabled:cursor-not-allowed disabled:opacity-60"
+          <Link
+            to={`/student/prepare/${item.id}`}
+            className="rounded-lg bg-primary px-5 py-3 font-semibold text-white"
           >
-            {applied ? 'Applied' : busy ? 'Submitting…' : 'Apply now'}
-          </button>
+            Prepare application
+          </Link>
           <button
             type="button"
             onClick={handleSave}
@@ -114,7 +87,7 @@ export default function OpportunityDetail() {
       {!user && (
         <>
           <Link to="/login" state={{ from: `/opportunity/${id}` }} className="rounded-lg bg-primary px-5 py-3 font-semibold text-white">
-            Log in to apply
+            Log in to prepare
           </Link>
           <Link to="/register" className="rounded-lg border border-slate-300 px-5 py-3 font-semibold text-slate-700 hover:border-secondary hover:text-secondary">
             Create free account
@@ -130,20 +103,6 @@ export default function OpportunityDetail() {
       backTo="/opportunities"
       backLabel="All opportunities"
       actions={actions}
-      extra={
-        message && (
-          <div role="status" className="mt-6 rounded-lg bg-teal-50 p-4 text-sm text-teal-900">
-            <p className="flex items-start gap-2">
-              <FaCheckCircle className="mt-0.5 shrink-0" aria-hidden="true" /> {message}
-            </p>
-            {applied && (
-              <div className="mt-3">
-                <Link to="/student/applications" className="font-semibold underline">Track it in My Applications</Link>
-              </div>
-            )}
-          </div>
-        )
-      }
     />
   );
 }

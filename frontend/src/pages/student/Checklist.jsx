@@ -133,7 +133,7 @@ export default function Checklist() {
     try {
       const updated = await studentService.submitApplication(id);
       setApplication(updated);
-      setMessage('Application submitted. Track its status in My Applications.');
+      setMessage('Your tracker was updated. This did not submit anything to the provider.');
     } catch (err) {
       setError(err.message);
     } finally {
@@ -192,7 +192,7 @@ export default function Checklist() {
                 rel="noreferrer"
                 className="inline-flex items-center gap-1 font-semibold text-secondary hover:underline"
               >
-                Official source <FaExternalLinkAlt size={10} aria-hidden="true" />
+                External source <FaExternalLinkAlt size={10} aria-hidden="true" />
               </a>
             )}
           </div>
@@ -318,8 +318,13 @@ export default function Checklist() {
 
       <div className="flex flex-wrap items-center gap-3">
         {application.status === 'Draft' && (
+          <p className="w-full text-sm text-slate-600">
+            Updating this status only changes your tracker. It does not send an application to the provider.
+          </p>
+        )}
+        {application.status === 'Draft' && (
           <button type="button" onClick={submitApplication} disabled={busy} className="rounded-lg bg-secondary px-5 py-3 font-semibold text-white hover:bg-teal-800 disabled:opacity-60">
-            Submit application
+            Record external submission
           </button>
         )}
         <Link to={`/student/opportunity/${application.opportunityId}`} className="rounded-lg border border-slate-300 px-5 py-3 font-semibold text-slate-700 hover:border-secondary hover:text-secondary">

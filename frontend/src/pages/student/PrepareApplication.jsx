@@ -1,6 +1,6 @@
 // src/pages/student/PrepareApplication.jsx
 // Guided preparation flow. Raah-E-Youth Portal never submits the application: the
-// final step redirects to the provider's official website and the student
+// final step opens the provider's website and the student
 // records what they submitted themselves.
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
@@ -43,7 +43,7 @@ const STEPS = [
   { number: 2, title: 'Requirements', hint: 'Documents and conditions' },
   { number: 3, title: 'Documents', hint: 'Upload once, reuse anywhere' },
   { number: 4, title: 'Review', hint: 'Confirm everything is ready' },
-  { number: 5, title: 'Apply externally', hint: 'Official website and tracking' },
+  { number: 5, title: 'Apply externally', hint: 'Provider website and tracking' },
 ];
 
 const ELIGIBILITY_LABELS = {
@@ -54,7 +54,7 @@ const ELIGIBILITY_LABELS = {
 };
 
 const CONFIRM_LEAVING =
-  'You are leaving Raah-E-Youth Portal and will apply on the official website. Raah-E-Youth Portal does not submit it on your behalf.';
+  'You are leaving Raah-E-Youth Portal to continue with the provider. This portal does not submit applications.';
 
 const normalizeType = value => String(value || '').trim().toLowerCase();
 
@@ -265,7 +265,7 @@ export default function PrepareApplication() {
       const row = await progressService.confirm(id, payload);
       setProgress(row);
       await refreshProgress();
-      setMessage('Recorded as applied on the official website (student-reported).');
+      setMessage('Your application progress was recorded. This is a self-reported update.');
     } catch (err) {
       setActionError(err.message);
     } finally {
@@ -555,7 +555,7 @@ export default function PrepareApplication() {
             )}
             {missingDocuments.length > 0 && (
               <p className="mt-2 text-xs text-rose-700">
-                Upload the missing documents in step 3 before applying on the official website.
+                Upload the missing documents in step 3 before continuing with the provider.
               </p>
             )}
           </div>
@@ -603,20 +603,20 @@ export default function PrepareApplication() {
 
     return (
       <div className="space-y-5">
-        <h2 className="text-lg font-bold text-primary">Step 5 · Apply on the official website</h2>
+        <h2 className="text-lg font-bold text-primary">Step 5 · Continue with the provider</h2>
 
         <div className="rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900">
           <p className="flex items-center gap-2 font-semibold">
-            <FaInfoCircle aria-hidden="true" /> Raah-E-Youth Portal does not submit applications on your behalf
+            <FaInfoCircle aria-hidden="true" /> Applications are not submitted by Raah-E-Youth Portal
           </p>
           <p className="mt-1">
-            You are leaving Raah-E-Youth Portal and will apply on the official website. Raah-E-Youth Portal does not submit it on
-            your behalf. Return here afterwards to record what you submitted.
+            Use the provider&apos;s website to complete any application steps. Return here afterwards if you want to record your
+            progress. Links are external and do not imply affiliation or endorsement.
           </p>
         </div>
 
         <div className="rounded-lg border border-slate-200 p-3">
-          <p className="text-sm font-semibold text-primary">Official application page</p>
+          <p className="text-sm font-semibold text-primary">Provider website</p>
           {opportunity.applicationUrl ? (
             <div className="mt-2 flex flex-wrap items-center gap-3">
               <a
@@ -626,14 +626,14 @@ export default function PrepareApplication() {
                 onClick={handleApply}
                 className="inline-flex items-center gap-2 rounded-lg bg-secondary px-4 py-2.5 text-sm font-semibold text-white hover:bg-primary"
               >
-                Apply on Official Website <FaExternalLinkAlt size={11} aria-hidden="true" />
+                Continue to provider website <FaExternalLinkAlt size={11} aria-hidden="true" />
               </a>
               <span className="break-all text-xs text-slate-500">{opportunity.applicationUrl}</span>
             </div>
           ) : (
             <p className="mt-2 text-sm text-slate-600">
-              The official application link for this opportunity is not published. Follow the application procedure
-              below or contact the provider through the official source.
+              No application link is available for this opportunity. Follow the application procedure below or contact
+              the provider.
             </p>
           )}
           {opportunity.applicationProcedure && (
@@ -646,7 +646,7 @@ export default function PrepareApplication() {
               rel="noopener noreferrer nofollow"
               className="mt-2 inline-flex items-center gap-1 text-sm font-semibold text-secondary hover:underline"
             >
-              Official source <FaExternalLinkAlt size={10} aria-hidden="true" />
+              External source <FaExternalLinkAlt size={10} aria-hidden="true" />
             </a>
           )}
         </div>
@@ -660,7 +660,7 @@ export default function PrepareApplication() {
               disabled={busy || currentStatus === 'APPLYING_ON_OFFICIAL_PORTAL'}
               className="rounded-lg border border-indigo-200 px-3 py-2 text-sm font-semibold text-indigo-700 hover:bg-indigo-50 disabled:opacity-60"
             >
-              I am applying on the official portal
+              I am applying on the provider website
             </button>
             <button
               type="button"
@@ -668,13 +668,13 @@ export default function PrepareApplication() {
               disabled={busy || currentStatus === 'UNDER_OFFICIAL_REVIEW'}
               className="rounded-lg border border-amber-200 px-3 py-2 text-sm font-semibold text-amber-800 hover:bg-amber-50 disabled:opacity-60"
             >
-              Application under official review
+              Application under provider review
             </button>
           </div>
         </div>
 
         <form onSubmit={submitConfirmation} className="rounded-xl border border-slate-200 bg-slate-50/60 p-4">
-          <h3 className="text-sm font-bold text-primary">I have applied on the official website</h3>
+          <h3 className="text-sm font-bold text-primary">I have applied with the provider</h3>
           <p className="mt-1 text-xs text-slate-500">
             Optional details help you remember what you submitted. This is recorded as student-reported.
           </p>
@@ -741,7 +741,7 @@ export default function PrepareApplication() {
             <FaShieldAlt aria-hidden="true" /> Current tracker status: {statusLabel}
           </p>
           <p className="mt-1">
-            Opening the official page is logged for your reference only. Raah-E-Youth Portal never marks you as applied until
+            Opening the external page is logged for your reference only. Raah-E-Youth Portal never marks you as applied until
             you record it above.
           </p>
         </div>
@@ -848,7 +848,7 @@ export default function PrepareApplication() {
       </section>
 
       <p className="text-xs text-slate-500">
-        Raah-E-Youth Portal is a discovery and tracking platform. It does not submit applications or communicate with providers
+        Raah-E-Youth Portal is a discovery and tracking platform. It may link to provider websites but is independent of them and does not submit applications or communicate with providers
         on your behalf.
       </p>
     </section>

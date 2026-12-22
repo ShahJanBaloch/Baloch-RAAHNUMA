@@ -18,13 +18,13 @@ const TONES = {
   'Not Eligible': 'bg-rose-50 text-rose-700 ring-rose-200',
   'Eligibility Unknown': 'bg-slate-100 text-slate-600 ring-slate-200',
   'Profile Required': 'bg-indigo-50 text-indigo-700 ring-indigo-200',
-  // External progress statuses (student-reported unless verified).
+  // External progress statuses (student-reported unless otherwise noted).
   'Not started': 'bg-slate-100 text-slate-600 ring-slate-200',
   'Preparing documents': 'bg-blue-50 text-blue-700 ring-blue-200',
   'Ready to apply': 'bg-cyan-50 text-cyan-700 ring-cyan-200',
-  'Applying on official portal': 'bg-indigo-50 text-indigo-700 ring-indigo-200',
+  'Applying on provider website': 'bg-indigo-50 text-indigo-700 ring-indigo-200',
   'Applied (student-reported)': 'bg-violet-50 text-violet-700 ring-violet-200',
-  'Under official review': 'bg-amber-50 text-amber-800 ring-amber-200',
+  'Under provider review': 'bg-amber-50 text-amber-800 ring-amber-200',
   Selected: 'bg-teal-50 text-teal-700 ring-teal-200',
   'Not selected': 'bg-rose-50 text-rose-700 ring-rose-200',
   'Waiting list': 'bg-orange-50 text-orange-700 ring-orange-200',

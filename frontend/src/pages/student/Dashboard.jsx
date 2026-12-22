@@ -50,8 +50,8 @@ const HOW_IT_WORKS = [
   },
   {
     icon: FaCheckCircle,
-    title: 'Apply on the official website',
-    text: 'Raah-E-Youth Portal never submits applications — you apply directly with the provider, then record your progress here.',
+    title: 'Apply with the provider',
+    text: 'Applications are completed with each provider. Record your own progress here; this portal does not submit applications.',
   },
 ];
 
@@ -230,7 +230,7 @@ export default function StudentDashboard() {
           Welcome{firstName ? `, ${firstName}` : ' back'}
         </h1>
         <p className="mt-2 text-slate-600">
-          Discover opportunities, prepare your documents and apply directly with the provider.
+          Discover opportunities, prepare your documents and track your own application progress.
         </p>
       </header>
 
@@ -623,7 +623,7 @@ export default function StudentDashboard() {
         </div>
         <p className="mt-4 flex items-start gap-2 rounded-lg bg-slate-50 p-3 text-xs text-slate-600">
           <FaInfoCircle className="mt-0.5 shrink-0 text-secondary" aria-hidden="true" />
-          Raah-E-Youth Portal is a discovery and tracking platform. We redirect you to the official provider website and never
+          Raah-E-Youth Portal is a discovery and tracking platform. We may link to provider websites but are independent of them and never
           submit an application on your behalf.
         </p>
       </section>

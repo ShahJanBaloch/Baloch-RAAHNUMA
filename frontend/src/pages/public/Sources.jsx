@@ -1,6 +1,6 @@
 // src/pages/public/Sources.jsx
 import React, { useEffect, useMemo, useState } from 'react';
-import { FaCheckCircle, FaExternalLinkAlt, FaSearch } from 'react-icons/fa';
+import { FaExternalLinkAlt, FaSearch } from 'react-icons/fa';
 import { opportunityService, CATEGORIES } from '../../services/api';
 import EmptyState from '../../components/EmptyState';
 
@@ -33,11 +33,11 @@ export default function Sources() {
   return (
     <section className="space-y-6">
       <header>
-        <p className="text-sm font-semibold uppercase tracking-wide text-secondary">Verification library</p>
-        <h1 className="mt-1 text-3xl font-bold text-primary">Verified opportunity portals</h1>
+        <p className="text-sm font-semibold uppercase tracking-wide text-secondary">External sources</p>
+        <h1 className="mt-1 text-3xl font-bold text-primary">Provider websites</h1>
         <p className="mt-2 max-w-2xl text-slate-600">
-          These are the official platforms Raah-E-Youth Portal links to. Open any portal to browse live openings and verify details directly
-          at the source.
+          These third-party websites may be referenced by opportunity listings. Raah-E-Youth Portal is independent of these
+          organizations and does not guarantee their content, availability or current openings. Confirm details with each provider.
         </p>
       </header>
 
@@ -77,13 +77,6 @@ export default function Sources() {
             <article key={portal.id} className="flex flex-col rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
               <div className="flex items-start justify-between gap-2">
                 <h2 className="font-semibold text-primary">{portal.name}</h2>
-                {portal.verified ? (
-                  <span className="inline-flex shrink-0 items-center gap-1 text-xs font-semibold text-teal-700">
-                    <FaCheckCircle aria-hidden="true" /> Verified
-                  </span>
-                ) : (
-                  <span className="shrink-0 text-xs font-semibold text-amber-700">Pending</span>
-                )}
               </div>
               <p className="mt-1 text-xs font-medium uppercase tracking-wide text-slate-400">{portal.operator}</p>
               <p className="mt-2 flex-1 text-sm text-slate-600">{portal.description}</p>
@@ -97,7 +90,7 @@ export default function Sources() {
                 rel="noreferrer"
                 className="mt-4 inline-flex items-center gap-2 font-semibold text-secondary hover:underline"
               >
-                Visit official portal <FaExternalLinkAlt size={11} aria-hidden="true" />
+                Visit external website <FaExternalLinkAlt size={11} aria-hidden="true" />
               </a>
             </article>
           ))}

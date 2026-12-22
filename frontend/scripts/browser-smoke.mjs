@@ -166,7 +166,7 @@ try {
     ['/opportunity/1', 'Federal Government Job Openings'],
     ['/login', 'Welcome back'],
     ['/register', 'Create your Raah-E-Youth Portal account'],
-    ['/student', 'Your opportunity hub', 'student'],
+    ['/student', 'STUDENT PORTAL', 'student'],
     ['/student/profile', 'My profile', 'student'],
     ['/student/explore', 'Explore opportunities', 'student'],
     ['/student/saved', 'Saved opportunities', 'student'],
@@ -208,8 +208,8 @@ try {
   await navigate('/opportunity/1', 'Federal Government Job Openings');
   const publicOpportunity = await evaluate('document.body.innerText');
   check(
-    publicOpportunity.includes('Prepare application') && !publicOpportunity.includes('Apply now'),
-    'public opportunity action prepares an application without claiming submission',
+    publicOpportunity.includes('Log in to prepare') && !publicOpportunity.includes('Apply now'),
+    'public opportunity action does not claim an application was submitted',
   );
 
   /* ---------------------------------------------------------------- */
@@ -250,8 +250,8 @@ try {
   await delay(150);
   await submitForm();
   const loggedIn = await waitFor("location.pathname === '/student'", 6000);
-  const welcome = loggedIn && (await waitForText('Your opportunity hub', 4000));
-  check(welcome, 'student login redirects to the dashboard');
+  const welcome = loggedIn && (await waitForText('STUDENT PORTAL', 4000));
+  check(welcome, 'student login opens the student portal');
   const studentRole = await evaluate("JSON.parse(localStorage.getItem('user') || '{}').role");
   check(studentRole === 'student', 'session stores the student role');
 
@@ -330,7 +330,7 @@ try {
   /* Mobile navigation                                                */
   /* ---------------------------------------------------------------- */
   await send('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 2, mobile: true });
-  await navigate('/student', 'Your opportunity hub', 'student');
+  await navigate('/student', 'STUDENT PORTAL', 'student');
   const hamburger = await evaluate(
     "(() => { const el = document.querySelector('[aria-label=\"Open navigation\"]'); if (!el) return 'missing'; el.click(); return 'clicked'; })()",
   );

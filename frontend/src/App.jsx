@@ -41,6 +41,7 @@ import RuleManagement from './pages/admin/RuleManagement';
 import VerifySources from './pages/admin/VerifySources';
 import StudentManagement from './pages/admin/StudentManagement';
 import Analytics from './pages/admin/Analytics';
+import ProgressReview from './pages/admin/ProgressReview';
 import AdminFeedback from './pages/admin/Feedback';
 
 function ScrollToTop() {
@@ -114,6 +115,7 @@ function App() {
             <Route path="/admin/verify-sources" element={<VerifySources />} />
             <Route path="/admin/students" element={<StudentManagement />} />
             <Route path="/admin/analytics" element={<Analytics />} />
+            <Route path="/admin/progress" element={<ProgressReview />} />
             <Route path="/admin/feedback" element={<AdminFeedback />} />
           </Route>
         </Route>
